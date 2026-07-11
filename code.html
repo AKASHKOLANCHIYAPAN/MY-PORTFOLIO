@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>3M | 3D Design Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Inter:wght@400;600&amp;family=Geist:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#abd600",
+                    "on-tertiary": "#283500",
+                    "surface-dim": "#121415",
+                    "outline-variant": "#47464d",
+                    "on-secondary-fixed": "#002022",
+                    "surface-variant": "#333536",
+                    "on-surface-variant": "#c8c5cd",
+                    "acid-lime": "#CCFF00",
+                    "on-secondary-container": "#00686f",
+                    "inverse-primary": "#5d5c76",
+                    "on-tertiary-container": "#6a8600",
+                    "tertiary-fixed": "#c3f400",
+                    "surface-container-lowest": "#0c0e0f",
+                    "secondary-container": "#00eefc",
+                    "primary-fixed-dim": "#c7c3e2",
+                    "electric-blue": "#00F0FF",
+                    "on-secondary": "#00363a",
+                    "glass-stroke": "rgba(255, 255, 255, 0.12)",
+                    "on-surface": "#e2e2e3",
+                    "on-tertiary-fixed": "#161e00",
+                    "surface-container-high": "#282a2b",
+                    "primary": "#c7c3e2",
+                    "on-error-container": "#ffdad6",
+                    "on-primary": "#2f2e46",
+                    "on-error": "#690005",
+                    "surface-container-highest": "#333536",
+                    "primary-container": "#0d0c22",
+                    "on-primary-fixed": "#1a1930",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#c7c3e2",
+                    "surface-bright": "#38393a",
+                    "on-secondary-fixed-variant": "#004f54",
+                    "tertiary-container": "#0b1100",
+                    "secondary": "#d3fbff",
+                    "error-container": "#93000a",
+                    "surface": "#121415",
+                    "inverse-on-surface": "#2f3132",
+                    "secondary-fixed": "#7df4ff",
+                    "on-background": "#e2e2e3",
+                    "outline": "#928f97",
+                    "deep-obsidian": "#050505",
+                    "on-primary-fixed-variant": "#46445d",
+                    "primary-fixed": "#e3dffe",
+                    "surface-container": "#1e2021",
+                    "tertiary": "#abd600",
+                    "surface-container-low": "#1a1c1d",
+                    "background": "#121415",
+                    "inverse-surface": "#e2e2e3",
+                    "on-primary-container": "#7b7994",
+                    "on-tertiary-fixed-variant": "#3c4d00",
+                    "secondary-fixed-dim": "#00dbe9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "24px",
+                    "section-gap": "160px",
+                    "container-max": "1440px",
+                    "margin-desktop": "80px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Montserrat"],
+                    "headline-xl": ["Montserrat"],
+                    "headline-xl-mobile": ["Montserrat"],
+                    "label-caps": ["Geist"],
+                    "headline-lg": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-xl": ["96px", {"lineHeight": "100px", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+                    "headline-xl-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                    "headline-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+            color: #e2e2e3;
+            cursor: none;
+            overflow-x: hidden;
+        }
+
+        .custom-cursor {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #00F0FF;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+            mix-blend-mode: difference;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .glow-bg {
+            background: radial-gradient(circle at center, rgba(0, 240, 255, 0.12) 0%, transparent 70%);
+        }
+
+        .parallax-target {
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 768px) {
+            .section-spacer {
+                height: 80px;
+            }
+        }
+        
+        .hamburger-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: white;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        .nav-open .line-1 { transform: rotate(45deg) translate(5px, 5px); }
+        .nav-open .line-2 { opacity: 0; }
+        .nav-open .line-3 { transform: rotate(-45deg) translate(5px, -5px); }
+
+        #mobile-menu {
+            transition: clip-path 0.5s ease-in-out;
+            clip-path: circle(0% at 100% 0%);
+        }
+        #mobile-menu.active {
+            clip-path: circle(150% at 100% 0%);
+        }
+    </style>
+</head>
+<body class="selection:bg-electric-blue selection:text-deep-obsidian">
+<!-- Custom Cursor -->
+<div class="custom-cursor hidden md:block" id="cursor"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-[100] bg-transparent backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-6 py-6 md:px-20 max-w-[1440px] mx-auto">
+<a class="font-headline-md text-headline-md font-black text-on-surface tracking-tighter" href="#">3M</a>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex gap-12 items-center">
+<a class="text-electric-blue font-bold font-label-caps hover:text-electric-blue transition-colors duration-300" href="#works">Works</a>
+<a class="text-on-surface-variant font-label-caps hover:text-electric-blue transition-colors duration-300" href="#services">Services</a>
+<a class="text-on-surface-variant font-label-caps hover:text-electric-blue transition-colors duration-300" href="#about">About</a>
+<a class="px-6 py-3 border border-on-surface text-on-surface font-label-caps hover:bg-electric-blue hover:border-electric-blue hover:text-deep-obsidian transition-all duration-300" href="#contact">Get in Touch</a>
+</nav>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden z-[110] relative focus:outline-none" id="menu-toggle">
+<span class="hamburger-line line-1"></span>
+<span class="hamburger-line line-2"></span>
+<span class="hamburger-line line-3"></span>
+</button>
+</div>
+</header>
+<!-- Mobile Navigation Overlay -->
+<div class="fixed inset-0 bg-deep-obsidian z-[100] flex flex-col items-center justify-center space-y-8 md:hidden" id="mobile-menu">
+<a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-electric-blue" href="#works">Works</a>
+<a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-electric-blue" href="#services">Services</a>
+<a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-electric-blue" href="#about">About</a>
+<a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-electric-blue" href="#contact">Contact</a>
+</div>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-32 overflow-hidden">
+<div class="absolute inset-0 glow-bg opacity-40 pointer-events-none"></div>
+<!-- 3D Abstract Shape Placeholder -->
+<div class="relative w-full max-w-[500px] aspect-square parallax-target mb-12" id="hero-shape">
+<img class="w-full h-full object-contain filter drop-shadow-[0_0_30px_rgba(0,240,255,0.2)]" data-alt="A macro close-up of a complex 3D procedural wave sculpture with a matte black finish and subtle white edge lighting. The organic, undulating ridges create a sense of dynamic flow and structural complexity. High contrast, cinematic noir lighting with deep shadows and soft highlights against a pure obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC5I-YUFM5xUHtavzAosgzXj9IYV3lcLfcw7RsMJQlO4hXhhsgHK5c6zSwploPlq-zAol_sKq66lxX2jYR1FrhHTf8J1L96XWzdthvlNDXXtJOHhBkVpfM81Ej88en4KJ5Y302hJMI80-DEqmaHpLgvGPgea5kI5iJw3a_K09mynotwGanmpSWfZZmwJMD9SSaoQ4XhJvO3vZwB363IR4rkVQkQHxWFs1bRG1pD9V2v5C3scuvlh38"/>
+</div>
+<!-- Hero Title -->
+<div class="text-center z-10 w-full">
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile md:font-headline-xl md:text-headline-xl text-on-surface uppercase tracking-tightest leading-none mb-4">
+                    Minimalist
+                </h1>
+<div class="w-full h-[1px] bg-gradient-to-r from-transparent via-glass-stroke to-transparent max-w-lg mx-auto"></div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-6 tracking-[0.3em] uppercase">
+                    3D Digital Architecture &amp; Design
+                </p>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce opacity-40">
+<span class="material-symbols-outlined text-electric-blue">expand_more</span>
+</div>
+</section>
+<!-- Philosophy Section -->
+<section class="px-6 py-32 md:px-20 max-w-[1440px] mx-auto grid md:grid-cols-2 gap-16 items-center" id="about">
+<div class="space-y-8">
+<span class="font-label-caps text-label-caps text-electric-blue uppercase">Our Philosophy</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">We believe simplicity is the ultimate sophistication.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Our minimalist design philosophy revolves around stripping away the clutter to reveal the essence of visual storytelling. Through curated textures, sharp lines, and geometric purity, we create spaces and products that evoke timeless elegance and functionality.
+                </p>
+</div>
+<div class="glass-card p-1 rounded-xl overflow-hidden aspect-[4/3]">
+<img class="w-full h-full object-cover" data-alt="A minimalist architectural interior render featuring a single floating glass staircase in a monochromatic obsidian space. The scene is lit by a single beam of electric blue light that refracts through the glass steps, creating caustic patterns on the matte black floor. Extremely high-end, clean lines, serene atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoXq-Ko2QRI4wDbuEbYodjLM-jHS2Yae6bERV9k1c7lXdvwTF8_g3ipziwCw3jQNHxdx8m1pcc6QiMCWWf3jM2nJ9bsJXcKvoVWQg4vevw3eaNKSRwfef0wBnKtYUjJFy8knr_uqDZFET6s9jLC7dqjqvs7XRmW7rFx9ABHM00-C-m-A3nfsYu-3KxXatdCDsagivi6hk_UIAxRZfrCYJp3dSqk_ev6JZyvF4A_B2JtmYUA1vlzXcu"/>
+</div>
+</section>
+<!-- Project Runner (Single Column for Mobile) -->
+<section class="py-20 bg-surface-container-lowest" id="works">
+<div class="px-6 md:px-20 max-w-[1440px] mx-auto mb-12 flex justify-between items-end">
+<h2 class="font-headline-md text-headline-md text-on-surface">Selected Works</h2>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-electric-blue transition-colors" href="#">See Portfolio</a>
+</div>
+<div class="space-y-24 px-6 md:px-20 max-w-[1440px] mx-auto">
+<!-- Project 1 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-lg aspect-[21/9] md:aspect-[3/1] mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A large scale panoramic render of a sleek, dark metallic monolith standing in a desert of white sand under a deep navy night sky. A faint electric blue glow emanates from the base of the monolith. Cinematic 21:9 aspect ratio, high-fidelity textures, tech-noir mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU55_rDENqQQWlijDQesHs7N2pQrEp-dxhmlcrAbCqoNDd079Ey_XYLreU2NJhS8CsY15eEoLdGpHitpHp1n9uXVEcsx7RJupDJtn8-dBL3e_reqIAIlU0mez6Ld0kUQ0X9h_5oAgyG3sSCKbtRzEfrrGMxNagb6Dlxwab9cCAbMFnQZ1EtzDXgOgWLPGYb27udR1Cy7ZW0gXogs9FMDTFQgrr23NHKbgTmcC5qVw6rGMjRhnWotct"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="px-8 py-3 border border-white text-white font-label-caps">View Project</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Prisma Light</h3>
+<div class="flex gap-3">
+<span class="px-4 py-1.5 glass-card text-label-caps text-[10px] uppercase text-on-surface-variant">3D Art Direction</span>
+<span class="px-4 py-1.5 glass-card text-label-caps text-[10px] uppercase text-on-surface-variant">Music Video</span>
+<span class="px-4 py-1.5 glass-card text-label-caps text-[10px] uppercase text-on-surface-variant">2024</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-lg aspect-[21/9] md:aspect-[3/1] mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An abstract geometric composition of floating obsidian spheres and sharp glass shards. The shards catch a distant light source, casting sharp, elongated shadows and bright glints. The composition is asymmetrical and dynamic, evoking a sense of frozen motion in space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmDG1CjAUdrf9gGE6Id-Mzn1jg-w64racCWthrx-Utq4VyEOa0bHWAu4XCvBgwauoZ0AmmvJc0jXzVTX4-RpXTrCnHIo8RrPp06CaMB88RmF6bWWuF0L_ilnK3rnQ-HjhtecYfrartiNWjeNIo2-E00j2hglc_ubcUP8vujm2Bq1hTcXmsSuLeu_RF2qMfD4APf6CuTZdDo95NU6L_SyHwdZiIuw4vSA3uAX94lN-8q-LI8mtzph1p"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="px-8 py-3 border border-white text-white font-label-caps">View Project</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Onyx Flow</h3>
+<div class="flex gap-3">
+<span class="px-4 py-1.5 glass-card text-label-caps text-[10px] uppercase text-on-surface-variant">Branding</span>
+<span class="px-4 py-1.5 glass-card text-label-caps text-[10px] uppercase text-on-surface-variant">Motion Graphics</span>
+<span class="px-4 py-1.5 glass-card text-label-caps text-[10px] uppercase text-on-surface-variant">2023</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="px-6 py-32 md:px-20 max-w-[1440px] mx-auto" id="services">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg-mobile text-on-surface max-w-xl">Why Choose Us</h2>
+<div class="max-w-md space-y-6">
+<p class="font-body-md text-body-md text-on-surface-variant">Our minimalist approach doesn't mean leaving the fabric empty. It's our commitment to precision and attention to detail that sets us apart.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Service 1 -->
+<div class="glass-card p-10 rounded-2xl space-y-6 hover:border-electric-blue transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-electric-blue">precision_manufacturing</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Professionalism</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Years of experience in the film industry, our team of experts is dedicated to delivering high-quality, professional results on every project.</p>
+</div>
+<!-- Service 2 -->
+<div class="glass-card p-10 rounded-2xl space-y-6 hover:border-electric-blue transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-electric-blue">biotech</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Attention to Detail</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">We understand that the smallest details can make the biggest impact. That's why we meticulously craft every aspect of our designs.</p>
+</div>
+<!-- Service 3 -->
+<div class="glass-card p-10 rounded-2xl space-y-6 hover:border-electric-blue transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-electric-blue">groups_3</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Collaboration</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Your vision is our priority. We work closely with you throughout the design process to ensure your needs are met and expectations exceeded.</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="relative overflow-hidden py-32 px-6 text-center" id="contact">
+<div class="absolute inset-0 glow-bg opacity-30 pointer-events-none"></div>
+<div class="relative z-10 max-w-4xl mx-auto space-y-12">
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile md:text-headline-xl font-black text-on-surface uppercase leading-tight">
+                    GET IN <br/> TOUCH
+                </h2>
+<div class="flex flex-col items-center gap-8">
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Have a project in mind? We'd love to help you bring your vision to life.
+                    </p>
+<a class="group relative px-12 py-5 overflow-hidden" href="mailto:contact@3mdesign.com">
+<span class="absolute inset-0 border border-on-surface transition-transform group-hover:scale-105"></span>
+<span class="absolute inset-0 bg-electric-blue transform translate-y-full transition-transform group-hover:translate-y-0"></span>
+<span class="relative font-label-caps text-label-caps text-on-surface group-hover:text-deep-obsidian transition-colors duration-300">Start a Project</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-deep-obsidian border-t border-glass-stroke">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 py-12 md:px-20 max-w-[1440px] mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-md text-headline-md text-on-surface tracking-tighter">3M</span>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-60">© 2024 3M Design Portfolio. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-white transition-colors duration-300" href="#">Dribbble</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-white transition-colors duration-300" href="#">LinkedIn</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-white transition-colors duration-300" href="#">Instagram</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-white transition-colors duration-300" href="#">Twitter</a>
+</div>
+</div>
+</footer>
+<script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 20 + 'px';
+            cursor.style.top = e.clientY - 20 + 'px';
+        });
+
+        // Parallax Effect for Hero
+        document.addEventListener('mousemove', (e) => {
+            const targets = document.querySelectorAll('.parallax-target');
+            const x = (window.innerWidth / 2 - e.clientX) / 40;
+            const y = (window.innerHeight / 2 - e.clientY) / 40;
+            
+            targets.forEach(target => {
+                target.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const body = document.body;
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('nav-open');
+            mobileMenu.classList.toggle('active');
+            body.classList.toggle('overflow-hidden');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('nav-open');
+                mobileMenu.classList.remove('active');
+                body.classList.remove('overflow-hidden');
+            });
+        });
+
+        // Smooth reveal on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(div => {
+            div.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(div);
+        });
+    </script>
+</body></html>

@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akash K — AI Engineer, Full-Stack Developer & IoT Architect</title>
+  <title>Akash K — AI Engineer, Full-Stack Developer &amp; IoT Architect</title>
   <meta name="description" content="Portfolio of Akash K — a freelance developer and intelligence engineer crafting production-grade AI workflows, full-stack web platforms, and embedded hardware architectures." />
   <meta name="keywords" content="Akash K, AI Engineer, Machine Learning, Full Stack Developer, IoT, Portfolio" />
   <meta name="author" content="Akash K" />
 
-  <!-- Fonts -->
+  <!-- Fonts: Montserrat, Inter, Geist -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
@@ -35,9 +38,8 @@
   </div>
 
   <!-- ====== CUSTOM CURSOR ====== -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="cursor-dot-inner" id="cursorDotInner"></div>
 
   <!-- Grain Overlay -->
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -46,536 +48,516 @@
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- ====== NAVBAR ====== -->
-  <nav class="navbar" id="navbar">
-    <div class="container navbar-inner">
-      <a href="#" class="navbar-brand" data-magnetic>
-        <span class="brand-text" data-split-text>AKASH K</span>
-        <span class="brand-glow"></span>
-      </a>
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="#" class="navbar-brand">AKASH K</a>
 
-      <div class="navbar-links">
-        <a href="#about" data-magnetic><span>About</span></a>
-        <a href="#experience" data-magnetic><span>Experience</span></a>
-        <a href="#projects" data-magnetic><span>Projects</span></a>
-        <a href="#skills" data-magnetic><span>Skills</span></a>
-        <a href="#contact" data-magnetic><span>Contact</span></a>
-      </div>
+      <!-- Desktop Nav -->
+      <nav class="navbar-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-      <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="navbar-cta" data-magnetic>
+      <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="navbar-cta">
         <i data-lucide="github"></i>
-        <span>View GitHub</span>
-        <div class="btn-shine"></div>
+        <span>GitHub</span>
       </a>
 
-      <div class="hamburger" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span class="hamburger-line line-1"></span>
+        <span class="hamburger-line line-2"></span>
+        <span class="hamburger-line line-3"></span>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- Mobile Navigation -->
-  <div class="mobile-nav">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-    <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav" id="mobileMenu">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#projects" class="mobile-nav-link">Projects</a>
+    <a href="#skills" class="mobile-nav-link">Skills</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub</a>
   </div>
 
-  <!-- ====== HERO SECTION — DIVINE EDITION ====== -->
-  <section class="hero" id="about">
-    <!-- Particle Canvas -->
-    <canvas class="hero-particles" id="heroParticles"></canvas>
-    <!-- Gradient Orbs -->
-    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
-    <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+  <main>
 
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content" data-parallax-layer="0.3">
-          <div class="hero-badge reveal-blur">
-            <span class="dot"></span>
-            <span class="hero-badge-text"></span>
+    <!-- ====== HERO SECTION ====== -->
+    <section class="hero" id="about">
+      <!-- Electric glow background -->
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <!-- Particle Canvas -->
+      <canvas class="hero-particles" id="heroParticles"></canvas>
+
+      <div class="hero-content-wrapper">
+        <!-- Left: Text Content -->
+        <div class="hero-content" id="heroContent">
+          <div class="hero-badge reveal-up">
+            <span class="badge-dot"></span>
+            <span class="badge-text" id="badgeText"></span>
           </div>
 
-          <h1>
-            <span class="line"><span class="line-inner">Building <span class="highlight" data-glitch="Autonomous">Autonomous</span></span></span>
-            <span class="line"><span class="line-inner"><span class="highlight" data-glitch="Systems.">Systems.</span> Bridging AI</span></span>
+          <h1 class="hero-headline">
+            <span class="line"><span class="line-inner">Building <span class="accent-electric">Autonomous</span></span></span>
+            <span class="line"><span class="line-inner"><span class="accent-lime">Systems.</span> Bridging AI</span></span>
             <span class="line"><span class="line-inner">Agents, Machine Learning,</span></span>
             <span class="line"><span class="line-inner">and IoT Automation.</span></span>
           </h1>
 
-          <div class="hero-shimmer"></div>
-
-          <p class="hero-description">
+          <p class="hero-description reveal-up-delay">
             A freelance developer and intelligence engineer crafting production-grade AI workflows, full-stack web platforms, and embedded hardware architectures.
           </p>
 
-          <div class="hero-actions">
-            <a href="#projects" class="btn-primary" data-magnetic data-ripple>
+          <div class="hero-actions reveal-up-delay-2">
+            <a href="#projects" class="btn-primary">
               <span>Explore Portfolio</span>
               <i data-lucide="arrow-down-right"></i>
-              <div class="btn-shine"></div>
             </a>
-            <a href="https://www.linkedin.com/in/akash-k-74ba7b326" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-magnetic data-ripple>
+            <a href="https://www.linkedin.com/in/akash-k-74ba7b326" target="_blank" rel="noopener noreferrer" class="btn-ghost">
               <i data-lucide="linkedin"></i>
-              <span>Connect on LinkedIn</span>
+              <span>LinkedIn</span>
             </a>
           </div>
 
-          <div class="hero-stats">
-            <div class="hero-stat reveal-blur" data-delay="0">
-              <span class="hero-stat-value" data-count="6">0+</span>
-              <span class="hero-stat-label">Projects Delivered</span>
+          <div class="hero-stats reveal-up-delay-3">
+            <div class="hero-stat">
+              <span class="stat-value" data-count="6">0+</span>
+              <span class="stat-label">Projects Delivered</span>
             </div>
-            <div class="hero-stat reveal-blur" data-delay="100">
-              <span class="hero-stat-value" data-count="3">0+</span>
-              <span class="hero-stat-label">AI Systems Built</span>
+            <div class="hero-stat">
+              <span class="stat-value" data-count="3">0+</span>
+              <span class="stat-label">AI Systems Built</span>
             </div>
-            <div class="hero-stat reveal-blur" data-delay="200">
-              <span class="hero-stat-value" data-count="2">0+</span>
-              <span class="hero-stat-label">Freelance Clients</span>
+            <div class="hero-stat">
+              <span class="stat-value" data-count="2">0+</span>
+              <span class="stat-label">Freelance Clients</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-image-wrapper" data-parallax-layer="0.15">
-          <div class="hero-image-container">
+        <!-- Right: Image -->
+        <div class="hero-image-wrapper" id="heroImageWrapper">
+          <!-- Glow halo behind image -->
+          <div class="image-glow-halo" aria-hidden="true"></div>
+          <div class="hero-image-frame">
             <img src="AKASH-IMAGE.jpeg" alt="Akash K — AI Engineer and Full-Stack Developer" />
-            <div class="image-overlay"></div>
+            <div class="image-scan-line" aria-hidden="true"></div>
           </div>
-          <!-- Orbit Ring -->
+          <!-- Orbit ring -->
           <div class="hero-orbit" aria-hidden="true">
             <div class="orbit-dot"></div>
-            <div class="orbit-dot"></div>
-            <div class="orbit-dot"></div>
           </div>
-          <div class="hero-floating-card card-1">
-            <div class="card-icon blue">
-              <i data-lucide="brain"></i>
-            </div>
-            <span>AI & ML Engineer</span>
+          <!-- Floating labels -->
+          <div class="float-card float-card-1">
+            <span class="material-symbols-outlined">psychology</span>
+            <span>AI &amp; ML Engineer</span>
           </div>
-          <div class="hero-floating-card card-2">
-            <div class="card-icon purple">
-              <i data-lucide="cpu"></i>
-            </div>
+          <div class="float-card float-card-2">
+            <span class="material-symbols-outlined">memory</span>
             <span>IoT Architect</span>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Scroll Indicator -->
-    <div class="scroll-indicator">
-      <div class="scroll-mouse">
-        <div class="scroll-wheel"></div>
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator">
+        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+        <span>Scroll to explore</span>
       </div>
-      <span>Scroll to explore</span>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== MARQUEE BANNER ====== -->
-  <div class="marquee-banner">
-    <div class="marquee-track">
-      <div class="marquee-content">
-        <span>AI ENGINEER</span><span class="marquee-dot">◆</span>
-        <span>FULL-STACK DEVELOPER</span><span class="marquee-dot">◆</span>
-        <span>IoT ARCHITECT</span><span class="marquee-dot">◆</span>
-        <span>MACHINE LEARNING</span><span class="marquee-dot">◆</span>
-        <span>DEEP LEARNING</span><span class="marquee-dot">◆</span>
-        <span>ROBOTICS</span><span class="marquee-dot">◆</span>
-        <span>AI ENGINEER</span><span class="marquee-dot">◆</span>
-        <span>FULL-STACK DEVELOPER</span><span class="marquee-dot">◆</span>
-        <span>IoT ARCHITECT</span><span class="marquee-dot">◆</span>
-        <span>MACHINE LEARNING</span><span class="marquee-dot">◆</span>
-        <span>DEEP LEARNING</span><span class="marquee-dot">◆</span>
-        <span>ROBOTICS</span><span class="marquee-dot">◆</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ====== EXPERIENCE / TIMELINE SECTION ====== -->
-  <section class="experience-section" id="experience">
-    <div class="container">
-      <div class="experience-header">
-        <span class="section-label reveal-clip">Resume & Milestones</span>
-        <h2 class="section-title reveal-clip reveal-delay-1">Featured Experience<br />&amp; Technical Projects</h2>
-        <p class="section-subtitle reveal-blur reveal-delay-2">A curated timeline of my most impactful engineering milestones — from industry internships to production AI systems.</p>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-progress"></div>
-
-        <!-- Milestone 1 -->
-        <div class="timeline-item reveal-slide-right">
-          <div class="timeline-dot">
-            <div class="timeline-dot-ping"></div>
-          </div>
-          <div class="timeline-date">May 2026 — June 2026</div>
-          <h3 class="timeline-title">Machine Learning Intern</h3>
-          <p class="timeline-org">Scow Tech Solutions · ID: STS412</p>
-          <p class="timeline-description">
-            Gained practical, real-world industry and machine learning exposure to build AI-based applications and related technical projects under the guidance of the engineering team. Contributed directly to active industrial workflows, translating theoretical concepts into applied technical solutions.
-          </p>
-          <div class="timeline-stack">
-            <span class="stack-tag">Machine Learning</span>
-            <span class="stack-tag">Python</span>
-            <span class="stack-tag">AI Applications</span>
-            <span class="stack-tag">Industry Workflows</span>
-          </div>
-        </div>
-
-        <!-- Milestone 2 -->
-        <div class="timeline-item reveal-slide-right">
-          <div class="timeline-dot">
-            <div class="timeline-dot-ping"></div>
-          </div>
-          <div class="timeline-date">Jan 2026 — Mar 2026</div>
-          <h3 class="timeline-title">Autonomous Multi-Agent System</h3>
-          <p class="timeline-org">Core AI Project</p>
-          <p class="timeline-description">
-            Architected a fully autonomous, three-agent AI framework for real-time trend monitoring and digital content distribution over social media channels.
-          </p>
-          <div class="timeline-stack">
-            <span class="stack-tag">Python</span>
-            <span class="stack-tag">Groq</span>
-            <span class="stack-tag">LLaMA</span>
-            <span class="stack-tag">SQLite</span>
-            <span class="stack-tag">GitHub Actions</span>
-            <span class="stack-tag">RSS Feeds</span>
-          </div>
-          <div class="timeline-highlights">
-            <div class="timeline-highlight">
-              <i data-lucide="check-circle-2"></i>
-              <span>Built a Trend Detection Agent to parse live Google News RSS feeds for real-time trend detection.</span>
-            </div>
-            <div class="timeline-highlight">
-              <i data-lucide="check-circle-2"></i>
-              <span>Engineered a Content Creation Agent utilizing Groq-hosted LLaMA models featuring self-review validation algorithms for high-quality caption generation.</span>
-            </div>
-            <div class="timeline-highlight">
-              <i data-lucide="check-circle-2"></i>
-              <span>Developed a Distribution Agent executing automated multi-platform broadcasting via Telegram and Instagram APIs. Deployed serverless on GitHub Actions for zero-cost execution.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Milestone 3 -->
-        <div class="timeline-item reveal-slide-right">
-          <div class="timeline-dot">
-            <div class="timeline-dot-ping"></div>
-          </div>
-          <div class="timeline-date">Jan 2025 — Jul 2025</div>
-          <h3 class="timeline-title">CNN-Powered Paddy Variety Detector</h3>
-          <p class="timeline-org">Deep Learning Project</p>
-          <p class="timeline-description">
-            Built and trained a custom Convolutional Neural Network to classify multiple distinct paddy grain varieties using a custom high-resolution agricultural dataset.
-          </p>
-          <div class="timeline-stack">
-            <span class="stack-tag">Python</span>
-            <span class="stack-tag">Deep Learning (CNNs)</span>
-            <span class="stack-tag">Preprocessing & Augmentation</span>
-            <span class="stack-tag">Streamlit</span>
-          </div>
-          <div class="timeline-highlights">
-            <div class="timeline-highlight">
-              <i data-lucide="check-circle-2"></i>
-              <span>Showcased live at the AI/ML Exhibition, featuring an interactive Streamlit web application deployment allowing instant predictions from image uploads.</span>
-            </div>
-          </div>
+    <!-- ====== MARQUEE ====== -->
+    <div class="marquee-banner" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>AI ENGINEER</span><span class="mq-sep">◆</span>
+          <span>FULL-STACK DEVELOPER</span><span class="mq-sep">◆</span>
+          <span>IoT ARCHITECT</span><span class="mq-sep">◆</span>
+          <span>MACHINE LEARNING</span><span class="mq-sep">◆</span>
+          <span>DEEP LEARNING</span><span class="mq-sep">◆</span>
+          <span>ROBOTICS</span><span class="mq-sep">◆</span>
+          <span>AI ENGINEER</span><span class="mq-sep">◆</span>
+          <span>FULL-STACK DEVELOPER</span><span class="mq-sep">◆</span>
+          <span>IoT ARCHITECT</span><span class="mq-sep">◆</span>
+          <span>MACHINE LEARNING</span><span class="mq-sep">◆</span>
+          <span>DEEP LEARNING</span><span class="mq-sep">◆</span>
+          <span>ROBOTICS</span><span class="mq-sep">◆</span>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ====== PROJECTS SECTION ====== -->
-  <section class="projects-section" id="projects">
-    <div class="container">
-      <div class="projects-header">
-        <span class="section-label reveal-clip">Freelance & Client Works</span>
-        <h2 class="section-title reveal-clip reveal-delay-1">Selected Projects<br />&amp; Competitive Works</h2>
-        <p class="section-subtitle reveal-blur reveal-delay-2">An architectural overview of freelance platforms, embedded systems, and competitive achievements.</p>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Project 1 -->
-        <div class="project-card" data-tilt>
-          <div class="project-card-glow"></div>
-          <div class="project-card-icon icon-web">
-            <i data-lucide="globe"></i>
-          </div>
-          <span class="project-card-role">Freelance Web Developer · Feb 2026 — Present</span>
-          <h3 class="project-card-title">Full-Stack Platform — CEFM Ministries</h3>
-          <p class="project-card-desc">
-            Engineered a high-performance, fully responsive web application featuring live streaming API integrations, interactive prayer walls, administrative church directories, donation support, and modern glassmorphism dashboards. Optimized for seamless community accessibility.
-          </p>
-          <div class="project-card-number">01</div>
+    <!-- ====== EXPERIENCE SECTION ====== -->
+    <section class="section experience-section" id="experience">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label reveal-clip">Resume &amp; Milestones</span>
+          <h2 class="section-title reveal-clip">Featured Experience<br />&amp; Technical Projects</h2>
+          <p class="section-subtitle reveal-blur">A curated timeline of my most impactful engineering milestones — from industry internships to production AI systems.</p>
         </div>
 
-        <!-- Project 2 -->
-        <div class="project-card" data-tilt>
-          <div class="project-card-glow"></div>
-          <div class="project-card-icon icon-ecommerce">
-            <i data-lucide="shopping-bag"></i>
+        <div class="timeline">
+          <div class="timeline-line">
+            <div class="timeline-line-fill" id="timelineFill"></div>
           </div>
-          <span class="project-card-role">Freelance Web Developer</span>
-          <h3 class="project-card-title">E-Commerce Architecture — Kumaran Silks and Sarees</h3>
-          <p class="project-card-desc">
-            Developed a minimalist multi-language e-commerce platform incorporating instant client-side language toggling, fluid navigation, and responsive product collection grids designed to elevate local and international retail engagement.
-          </p>
-          <div class="project-card-number">02</div>
-        </div>
 
-        <!-- Project 3 -->
-        <div class="project-card" data-tilt>
-          <div class="project-card-glow"></div>
-          <div class="project-card-icon icon-hardware">
-            <i data-lucide="circuit-board"></i>
-          </div>
-          <span class="project-card-role">IoT & Hardware Developer</span>
-          <h3 class="project-card-title">Embedded Engineering — Self-Balancing Robot</h3>
-          <p class="project-card-desc">
-            Designed and built an autonomous self-balancing robotic chassis from scratch utilizing an Arduino Nano and MPU6050 accelerometer/gyroscope. Authored real-time PID control logic and created a custom PCB with integrated buck converters for stable voltage regulation.
-          </p>
-          <div class="project-card-number">03</div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="project-card" data-tilt>
-          <div class="project-card-glow"></div>
-          <div class="project-card-icon icon-brand">
-            <i data-lucide="palette"></i>
-          </div>
-          <span class="project-card-role">Brand & System Identity Designer</span>
-          <h3 class="project-card-title">Startup Branding System — PROTOBERG</h3>
-          <p class="project-card-desc">
-            Designed the minimalist digital visual identity, logo, and foundational architectural structure for PROTOBERG, an innovative emerging ecosystem specializing in IoT and AIoT component simulation.
-          </p>
-          <div class="project-card-number">04</div>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="project-card" data-tilt>
-          <div class="project-card-glow"></div>
-          <div class="project-card-icon icon-data">
-            <i data-lucide="bar-chart-3"></i>
-          </div>
-          <span class="project-card-role">Data Analyst · Sep 2024 — Nov 2024</span>
-          <h3 class="project-card-title">COVID-19 District-Wise Interactive Dashboard</h3>
-          <p class="project-card-desc">
-            Created an interactive data visualization dashboard built using Power BI to analyze and visualize cases, deaths, and moving averages across districts, translating raw health data into actionable insights using custom metrics and dynamic graphs.
-          </p>
-          <div class="project-card-number">05</div>
-        </div>
-
-        <!-- Honorable Mention -->
-        <div class="project-card" data-tilt>
-          <div class="project-card-glow"></div>
-          <div class="project-card-icon icon-competition">
-            <i data-lucide="trophy"></i>
-          </div>
-          <span class="project-card-role">National Competition · 2025 — 2026</span>
-          <h3 class="project-card-title">IIT Bombay E-Yantra Robotic Competition</h3>
-          <p class="project-card-desc">
-            Recognized as a Stage-2 National Participant in the IIT Bombay E-Yantra competition — a competitive, advanced embedded robotics testing program requiring multi-disciplinary engineering skills.
-          </p>
-          <div class="project-card-number">06</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== SKILLS & EDUCATION SECTION ====== -->
-  <section class="skills-section" id="skills">
-    <div class="container">
-      <div class="skills-header">
-        <span class="section-label reveal-clip">Capabilities</span>
-        <h2 class="section-title reveal-clip reveal-delay-1">Technical Matrix<br />&amp; Education</h2>
-        <p class="section-subtitle reveal-blur reveal-delay-2">A breakdown of core competencies across AI, hardware, and modern web development.</p>
-      </div>
-
-      <div class="skills-grid">
-        <!-- AI -->
-        <div class="skill-category" data-tilt>
-          <div class="skill-category-icon ai-icon">
-            <i data-lucide="brain"></i>
-          </div>
-          <h3 class="skill-category-title">Artificial Intelligence</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Autonomous AI Agents</span>
-            <span class="skill-tag">Machine Learning</span>
-            <span class="skill-tag">Deep Learning (CNNs)</span>
-            <span class="skill-tag">Prompt Engineering</span>
-            <span class="skill-tag">Large Language Models</span>
-            <span class="skill-tag">AI Workflows</span>
-          </div>
-        </div>
-
-        <!-- Hardware -->
-        <div class="skill-category" data-tilt>
-          <div class="skill-category-icon hw-icon">
-            <i data-lucide="cpu"></i>
-          </div>
-          <h3 class="skill-category-title">Hardware & IoT</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Embedded Systems</span>
-            <span class="skill-tag">Arduino Architecture</span>
-            <span class="skill-tag">PCB Design</span>
-            <span class="skill-tag">Robotics</span>
-            <span class="skill-tag">Sensor Fusion (MPU6050)</span>
-            <span class="skill-tag">PID Tuning</span>
-          </div>
-        </div>
-
-        <!-- Web -->
-        <div class="skill-category" data-tilt>
-          <div class="skill-category-icon web-icon">
-            <i data-lucide="code-2"></i>
-          </div>
-          <h3 class="skill-category-title">Web Development</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Next.js</span>
-            <span class="skill-tag">UI/UX Design</span>
-            <span class="skill-tag">Glassmorphism</span>
-            <span class="skill-tag">Responsive Architecture</span>
-            <span class="skill-tag">Git / GitHub</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Education Block -->
-      <div class="education-block reveal-blur">
-        <div class="education-grid">
-          <div class="education-main">
-            <span class="section-label" style="margin-bottom: 20px;">Education</span>
-            <h3 class="education-degree">B.Tech in Artificial Intelligence & Data Science</h3>
-            <p class="education-institution">Jeppiaar Institute Of Technology</p>
-            <p class="education-year">2024 — 2028</p>
-            <div class="education-cgpa">
-              <i data-lucide="star"></i>
-              CGPA: 8.68 / 10
+          <!-- Milestone 1 -->
+          <div class="timeline-item reveal-slide">
+            <div class="timeline-dot">
+              <div class="dot-pulse"></div>
             </div>
-          </div>
-
-          <div>
-            <p class="certifications-title">Trainings & Certifications</p>
-            <div class="certifications-list">
-              <div class="cert-item">
-                <i data-lucide="badge-check"></i>
-                <span>Database Management System — NPTEL Swayam</span>
+            <div class="timeline-card glass-card">
+              <div class="timeline-date">May 2026 — June 2026</div>
+              <h3 class="timeline-title">Machine Learning Intern</h3>
+              <p class="timeline-org">Scow Tech Solutions · ID: STS412</p>
+              <p class="timeline-desc">Gained practical, real-world industry and machine learning exposure to build AI-based applications and related technical projects under the guidance of the engineering team. Contributed directly to active industrial workflows, translating theoretical concepts into applied technical solutions.</p>
+              <div class="tag-row">
+                <span class="chip">Machine Learning</span>
+                <span class="chip">Python</span>
+                <span class="chip">AI Applications</span>
+                <span class="chip">Industry Workflows</span>
               </div>
-              <div class="cert-item">
-                <i data-lucide="badge-check"></i>
-                <span>Python for Data Science — NPTEL Swayam</span>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="timeline-item reveal-slide">
+            <div class="timeline-dot">
+              <div class="dot-pulse"></div>
+            </div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-date">Jan 2026 — Mar 2026</div>
+              <h3 class="timeline-title">Autonomous Multi-Agent System</h3>
+              <p class="timeline-org">Core AI Project</p>
+              <p class="timeline-desc">Architected a fully autonomous, three-agent AI framework for real-time trend monitoring and digital content distribution over social media channels.</p>
+              <div class="tag-row">
+                <span class="chip">Python</span>
+                <span class="chip">Groq</span>
+                <span class="chip">LLaMA</span>
+                <span class="chip">SQLite</span>
+                <span class="chip">GitHub Actions</span>
+                <span class="chip">RSS Feeds</span>
               </div>
-              <div class="cert-item">
-                <i data-lucide="badge-check"></i>
-                <span>Fundamentals of Python — Infosys Springboard</span>
+              <ul class="highlight-list">
+                <li>
+                  <span class="material-symbols-outlined hl-icon">check_circle</span>
+                  <span>Built a Trend Detection Agent to parse live Google News RSS feeds for real-time trend detection.</span>
+                </li>
+                <li>
+                  <span class="material-symbols-outlined hl-icon">check_circle</span>
+                  <span>Engineered a Content Creation Agent utilizing Groq-hosted LLaMA models featuring self-review validation algorithms for high-quality caption generation.</span>
+                </li>
+                <li>
+                  <span class="material-symbols-outlined hl-icon">check_circle</span>
+                  <span>Developed a Distribution Agent executing automated multi-platform broadcasting via Telegram and Instagram APIs. Deployed serverless on GitHub Actions for zero-cost execution.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="timeline-item reveal-slide">
+            <div class="timeline-dot">
+              <div class="dot-pulse"></div>
+            </div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-date">Jan 2025 — Jul 2025</div>
+              <h3 class="timeline-title">CNN-Powered Paddy Variety Detector</h3>
+              <p class="timeline-org">Deep Learning Project</p>
+              <p class="timeline-desc">Built and trained a custom Convolutional Neural Network to classify multiple distinct paddy grain varieties using a custom high-resolution agricultural dataset.</p>
+              <div class="tag-row">
+                <span class="chip">Python</span>
+                <span class="chip">Deep Learning (CNNs)</span>
+                <span class="chip">Preprocessing &amp; Augmentation</span>
+                <span class="chip">Streamlit</span>
               </div>
-              <div class="cert-item">
-                <i data-lucide="badge-check"></i>
-                <span>PowerBI For Beginners — Simplilearn</span>
+              <ul class="highlight-list">
+                <li>
+                  <span class="material-symbols-outlined hl-icon">check_circle</span>
+                  <span>Showcased live at the AI/ML Exhibition, featuring an interactive Streamlit web application deployment allowing instant predictions from image uploads.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PROJECTS SECTION ====== -->
+    <section class="section projects-section" id="projects">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label reveal-clip">Freelance &amp; Client Works</span>
+          <h2 class="section-title reveal-clip">Selected Projects<br />&amp; Competitive Works</h2>
+          <p class="section-subtitle reveal-blur">An architectural overview of freelance platforms, embedded systems, and competitive achievements.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Project 1 -->
+          <div class="project-card glass-card" data-tilt>
+            <div class="project-card-glow"></div>
+            <div class="project-icon-wrap icon-blue">
+              <span class="material-symbols-outlined">language</span>
+            </div>
+            <span class="project-role">Freelance Web Developer · Feb 2026 — Present</span>
+            <h3 class="project-title">Full-Stack Platform — CEFM Ministries</h3>
+            <p class="project-desc">Engineered a high-performance, fully responsive web application featuring live streaming API integrations, interactive prayer walls, administrative church directories, donation support, and modern glassmorphism dashboards. Optimized for seamless community accessibility.</p>
+            <span class="project-number">01</span>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card glass-card" data-tilt>
+            <div class="project-card-glow"></div>
+            <div class="project-icon-wrap icon-teal">
+              <span class="material-symbols-outlined">shopping_bag</span>
+            </div>
+            <span class="project-role">Freelance Web Developer</span>
+            <h3 class="project-title">E-Commerce Architecture — Kumaran Silks and Sarees</h3>
+            <p class="project-desc">Developed a minimalist multi-language e-commerce platform incorporating instant client-side language toggling, fluid navigation, and responsive product collection grids designed to elevate local and international retail engagement.</p>
+            <span class="project-number">02</span>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card glass-card" data-tilt>
+            <div class="project-card-glow"></div>
+            <div class="project-icon-wrap icon-lime">
+              <span class="material-symbols-outlined">circuit</span>
+            </div>
+            <span class="project-role">IoT &amp; Hardware Developer</span>
+            <h3 class="project-title">Embedded Engineering — Self-Balancing Robot</h3>
+            <p class="project-desc">Designed and built an autonomous self-balancing robotic chassis from scratch utilizing an Arduino Nano and MPU6050 accelerometer/gyroscope. Authored real-time PID control logic and created a custom PCB with integrated buck converters for stable voltage regulation.</p>
+            <span class="project-number">03</span>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-card glass-card" data-tilt>
+            <div class="project-card-glow"></div>
+            <div class="project-icon-wrap icon-purple">
+              <span class="material-symbols-outlined">palette</span>
+            </div>
+            <span class="project-role">Brand &amp; System Identity Designer</span>
+            <h3 class="project-title">Startup Branding System — PROTOBERG</h3>
+            <p class="project-desc">Designed the minimalist digital visual identity, logo, and foundational architectural structure for PROTOBERG, an innovative emerging ecosystem specializing in IoT and AIoT component simulation.</p>
+            <span class="project-number">04</span>
+          </div>
+
+          <!-- Project 5 -->
+          <div class="project-card glass-card" data-tilt>
+            <div class="project-card-glow"></div>
+            <div class="project-icon-wrap icon-orange">
+              <span class="material-symbols-outlined">bar_chart</span>
+            </div>
+            <span class="project-role">Data Analyst · Sep 2024 — Nov 2024</span>
+            <h3 class="project-title">COVID-19 District-Wise Interactive Dashboard</h3>
+            <p class="project-desc">Created an interactive data visualization dashboard built using Power BI to analyze and visualize cases, deaths, and moving averages across districts, translating raw health data into actionable insights using custom metrics and dynamic graphs.</p>
+            <span class="project-number">05</span>
+          </div>
+
+          <!-- Project 6 -->
+          <div class="project-card glass-card" data-tilt>
+            <div class="project-card-glow"></div>
+            <div class="project-icon-wrap icon-gold">
+              <span class="material-symbols-outlined">emoji_events</span>
+            </div>
+            <span class="project-role">National Competition · 2025 — 2026</span>
+            <h3 class="project-title">IIT Bombay E-Yantra Robotic Competition</h3>
+            <p class="project-desc">Recognized as a Stage-2 National Participant in the IIT Bombay E-Yantra competition — a competitive, advanced embedded robotics testing program requiring multi-disciplinary engineering skills.</p>
+            <span class="project-number">06</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SKILLS & EDUCATION SECTION ====== -->
+    <section class="section skills-section" id="skills">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label reveal-clip">Capabilities</span>
+          <h2 class="section-title reveal-clip">Technical Matrix<br />&amp; Education</h2>
+          <p class="section-subtitle reveal-blur">A breakdown of core competencies across AI, hardware, and modern web development.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- AI -->
+          <div class="skill-card glass-card" data-tilt>
+            <div class="skill-icon-wrap ai-icon">
+              <span class="material-symbols-outlined">psychology</span>
+            </div>
+            <h3 class="skill-cat-title">Artificial Intelligence</h3>
+            <div class="skill-tags">
+              <span class="skill-chip">Autonomous AI Agents</span>
+              <span class="skill-chip">Machine Learning</span>
+              <span class="skill-chip">Deep Learning (CNNs)</span>
+              <span class="skill-chip">Prompt Engineering</span>
+              <span class="skill-chip">Large Language Models</span>
+              <span class="skill-chip">AI Workflows</span>
+            </div>
+          </div>
+
+          <!-- Hardware -->
+          <div class="skill-card glass-card" data-tilt>
+            <div class="skill-icon-wrap hw-icon">
+              <span class="material-symbols-outlined">memory</span>
+            </div>
+            <h3 class="skill-cat-title">Hardware &amp; IoT</h3>
+            <div class="skill-tags">
+              <span class="skill-chip">Embedded Systems</span>
+              <span class="skill-chip">Arduino Architecture</span>
+              <span class="skill-chip">PCB Design</span>
+              <span class="skill-chip">Robotics</span>
+              <span class="skill-chip">Sensor Fusion (MPU6050)</span>
+              <span class="skill-chip">PID Tuning</span>
+            </div>
+          </div>
+
+          <!-- Web -->
+          <div class="skill-card glass-card" data-tilt>
+            <div class="skill-icon-wrap web-icon">
+              <span class="material-symbols-outlined">code</span>
+            </div>
+            <h3 class="skill-cat-title">Web Development</h3>
+            <div class="skill-tags">
+              <span class="skill-chip">Node.js</span>
+              <span class="skill-chip">React</span>
+              <span class="skill-chip">Next.js</span>
+              <span class="skill-chip">UI/UX Design</span>
+              <span class="skill-chip">Glassmorphism</span>
+              <span class="skill-chip">Responsive Architecture</span>
+              <span class="skill-chip">Git / GitHub</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Block -->
+        <div class="education-block glass-card reveal-blur">
+          <div class="education-grid">
+            <div class="edu-main">
+              <span class="section-label" style="color: var(--electric-blue);">Education</span>
+              <h3 class="edu-degree">B.Tech in Artificial Intelligence &amp; Data Science</h3>
+              <p class="edu-institution">Jeppiaar Institute Of Technology</p>
+              <p class="edu-year">2024 — 2028</p>
+              <div class="edu-cgpa">
+                <span class="material-symbols-outlined">star</span>
+                CGPA: 8.68 / 10
+              </div>
+            </div>
+            <div class="edu-certs">
+              <p class="certs-title">Trainings &amp; Certifications</p>
+              <div class="certs-list">
+                <div class="cert-item">
+                  <span class="material-symbols-outlined cert-icon">verified</span>
+                  <span>Database Management System — NPTEL Swayam</span>
+                </div>
+                <div class="cert-item">
+                  <span class="material-symbols-outlined cert-icon">verified</span>
+                  <span>Python for Data Science — NPTEL Swayam</span>
+                </div>
+                <div class="cert-item">
+                  <span class="material-symbols-outlined cert-icon">verified</span>
+                  <span>Fundamentals of Python — Infosys Springboard</span>
+                </div>
+                <div class="cert-item">
+                  <span class="material-symbols-outlined cert-icon">verified</span>
+                  <span>PowerBI For Beginners — Simplilearn</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ====== CONTACT SECTION — DIVINE EDITION ====== -->
-  <section class="contact-section" id="contact">
-    <div class="container">
-      <!-- Aurora Background -->
-      <div class="contact-aurora" aria-hidden="true">
-        <div class="aurora-blob"></div>
-        <div class="aurora-blob"></div>
-        <div class="aurora-blob"></div>
       </div>
+    </section>
+
+    <!-- ====== CONTACT SECTION ====== -->
+    <section class="section contact-section" id="contact">
+      <div class="contact-bg-glow" aria-hidden="true"></div>
       <div class="contact-grid-bg" aria-hidden="true"></div>
-      <!-- Floating Particles -->
-      <div class="contact-particles" aria-hidden="true"></div>
+      <div class="section-container">
 
-      <div class="contact-header">
-        <span class="section-label reveal-clip">Get In Touch</span>
-        <h2 class="section-title reveal-clip reveal-delay-1">Let's build something<br /><span class="contact-title-highlight">autonomous.</span></h2>
-        <p class="section-subtitle reveal-blur reveal-delay-2">Open for freelance collaborations, research opportunities, and engineering partnerships.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-card">
-          <div class="contact-card-icon">
-            <i data-lucide="mail"></i>
-          </div>
-          <p class="contact-card-label">Email</p>
-          <a href="mailto:akashk200716@gmail.com" class="contact-card-value">akashk200716@gmail.com</a>
+        <div class="section-header">
+          <span class="section-label reveal-clip">Get In Touch</span>
+          <h2 class="section-title reveal-clip">Let's build something<br /><span class="accent-electric">autonomous.</span></h2>
+          <p class="section-subtitle reveal-blur">Open for freelance collaborations, research opportunities, and engineering partnerships.</p>
         </div>
 
-        <div class="contact-card">
-          <div class="contact-card-icon">
-            <i data-lucide="phone"></i>
+        <div class="contact-grid">
+          <div class="contact-card glass-card">
+            <div class="contact-icon-wrap">
+              <span class="material-symbols-outlined">mail</span>
+            </div>
+            <p class="contact-label">Email</p>
+            <a href="mailto:akashk200716@gmail.com" class="contact-value">akashk200716@gmail.com</a>
           </div>
-          <p class="contact-card-label">Phone</p>
-          <a href="tel:+918531909492" class="contact-card-value">+91 8531909492</a>
+
+          <div class="contact-card glass-card">
+            <div class="contact-icon-wrap">
+              <span class="material-symbols-outlined">phone</span>
+            </div>
+            <p class="contact-label">Phone</p>
+            <a href="tel:+918531909492" class="contact-value">+91 8531909492</a>
+          </div>
+
+          <div class="contact-card glass-card">
+            <div class="contact-icon-wrap">
+              <span class="material-symbols-outlined">location_on</span>
+            </div>
+            <p class="contact-label">Location</p>
+            <p class="contact-value">Chennai, India</p>
+          </div>
         </div>
 
-        <div class="contact-card">
-          <div class="contact-card-icon">
-            <i data-lucide="map-pin"></i>
-          </div>
-          <p class="contact-card-label">Location</p>
-          <p class="contact-card-value">Chennai, India</p>
-        </div>
-
-        <!-- Freelancing CTA Card -->
-        <div class="freelance-cta-card">
-          <div class="freelance-cta-left">
-            <div class="freelance-cta-badge">
-              <span class="pulse-ring"></span>
+        <!-- Freelance CTA -->
+        <div class="freelance-cta glass-card reveal-blur">
+          <div class="cta-left">
+            <div class="cta-badge">
+              <span class="pulse-dot"></span>
               Open For Freelancing
             </div>
-            <h3 class="freelance-cta-title">Have a project in mind?</h3>
-            <p class="freelance-cta-desc">I'm available for freelance web development, AI integrations, and IoT projects. Let's turn your idea into a production-grade reality.</p>
+            <h3 class="cta-title">Have a project in mind?</h3>
+            <p class="cta-desc">I'm available for freelance web development, AI integrations, and IoT projects. Let's turn your idea into a production-grade reality.</p>
           </div>
-          <div class="freelance-cta-right">
-            <a href="mailto:berg.freelancer18@gmail.com" class="freelance-email-btn" data-magnetic data-ripple>
+          <div class="cta-right">
+            <a href="mailto:berg.freelancer18@gmail.com" class="btn-primary-cta">
               <span>berg.freelancer18@gmail.com</span>
-              <i data-lucide="arrow-right"></i>
-              <div class="btn-shine"></div>
+              <span class="material-symbols-outlined">arrow_forward</span>
             </a>
-            <span class="freelance-email-sub">Typically responds within 24 hours</span>
+            <span class="cta-sub">Typically responds within 24 hours</span>
           </div>
         </div>
-      </div>
 
-      <div class="contact-socials">
-        <a href="https://www.linkedin.com/in/akash-k-74ba7b326" target="_blank" rel="noopener noreferrer" class="social-link" data-magnetic>
-          <i data-lucide="linkedin"></i>
-          LinkedIn
-        </a>
-        <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="social-link" data-magnetic>
-          <i data-lucide="github"></i>
-          GitHub
-        </a>
-      </div>
+        <!-- Socials -->
+        <div class="contact-socials">
+          <a href="https://www.linkedin.com/in/akash-k-74ba7b326" target="_blank" rel="noopener noreferrer" class="social-link">
+            <i data-lucide="linkedin"></i>
+            LinkedIn
+          </a>
+          <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="social-link">
+            <i data-lucide="github"></i>
+            GitHub
+          </a>
+        </div>
 
-      <div class="footer-bottom">
-        <p class="footer-copyright">© 2026 Akash K. All rights reserved.</p>
+        <!-- Footer -->
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 Akash K. All rights reserved.</p>
+        </div>
+
       </div>
-    </div>
-  </section>
+    </section>
+
+  </main>
 
   <!-- Back to Top -->
-  <button class="back-to-top" aria-label="Back to top" data-magnetic>
-    <i data-lucide="arrow-up"></i>
-    <svg class="back-to-top-progress" viewBox="0 0 48 48">
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <span class="material-symbols-outlined">arrow_upward</span>
+    <svg class="btt-ring" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="20" />
     </svg>
   </button>
