@@ -42,7 +42,7 @@
   /* Spacing */
   --max-width:    1440px;
   --gutter:       clamp(24px, 5vw, 80px);
-  --section-gap:  clamp(80px, 10vw, 160px);
+  --section-gap:  clamp(56px, 6vw, 96px);
 }
 
 /* ============================================
@@ -58,6 +58,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 72px;
 }
 
 body {
@@ -274,19 +275,20 @@ button { font-family: inherit; cursor: none; border: none; background: none; }
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(5, 5, 5, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.4s ease, background 0.4s ease, transform 0.4s var(--ease-out-expo);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.35s var(--ease-out-expo);
+  will-change: transform;
 }
 
 .navbar.scrolled {
   border-bottom-color: var(--glass-stroke);
-  background: rgba(5, 5, 5, 0.92);
+  background: rgba(5, 5, 5, 0.95);
 }
 
-.navbar.nav-hidden { transform: translateY(-100%); }
+.navbar.nav-hidden { transform: translateY(-110%); }
 
 .navbar-container {
   max-width: var(--max-width);
@@ -516,6 +518,7 @@ button { font-family: inherit; cursor: none; border: none; background: none; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  will-change: auto;
 }
 
 /* Background electric glow */
@@ -674,6 +677,98 @@ button { font-family: inherit; cursor: none; border: none; background: none; }
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+/* Hero Tagline — DueAlign founder badge */
+.hero-tagline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-muted);
+  opacity: 0;
+  animation: fadeInBlur 1s var(--ease-out-expo) 3.45s forwards;
+}
+
+.tagline-dash {
+  color: var(--acid-lime);
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tagline-link {
+  color: var(--electric-blue);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+  padding-bottom: 1px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.tagline-link:hover {
+  color: var(--acid-lime);
+  border-color: var(--acid-lime);
+}
+
+/* DueAlign logo — inline in hero tagline */
+.tagline-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.duealign-logo-inline {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #fff;
+  padding: 2px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.25));
+  transition: filter 0.3s ease, transform 0.3s var(--ease-spring);
+  display: inline-block;
+}
+
+.tagline-brand:hover .duealign-logo-inline {
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+  transform: scale(1.12);
+}
+
+/* DueAlign logo — in freelance CTA */
+.cta-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-brand-row .cta-badge {
+  margin-bottom: 0;
+}
+
+.duealign-logo-cta {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+  padding: 4px;
+  box-shadow: 0 0 0 1px var(--glass-stroke-hi), 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s ease;
+}
+
+.freelance-cta:hover .duealign-logo-cta {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.3), 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 
 /* Hero Actions */
@@ -1857,7 +1952,7 @@ a.contact-value:hover { color: var(--electric-blue); }
    RESPONSIVE — MOBILE
    ============================================ */
 @media (max-width: 640px) {
-  :root { --gutter: 24px; --section-gap: 80px; }
+  :root { --gutter: 20px; --section-gap: 60px; }
 
   .hero-headline {
     font-size: clamp(1.9rem, 7vw, 2.8rem);
