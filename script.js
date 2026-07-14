@@ -234,48 +234,25 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
   // ============================================
-  // 5. NAVBAR — HIDE/SHOW & SCROLL EFFECT
+  // 5. NAVBAR — ALWAYS VISIBLE + SCROLL EFFECT
   // ============================================
   const navbar     = document.getElementById('navbar');
-  let lastScrollY  = window.scrollY;
-  let navTicking   = false;
-  let scrollDir    = 'down';
 
   function updateNavbar() {
     const scrollY = window.scrollY;
-
-    // Add scrolled class for background
+    // Add frosted glass background once scrolled past 50px
     if (scrollY > 50) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
     }
-
-    // Determine scroll direction with hysteresis to prevent flicker
-    const delta = scrollY - lastScrollY;
-    if (Math.abs(delta) > 3) {
-      scrollDir = delta > 0 ? 'down' : 'up';
-    }
-
-    // Hide on scroll down (only after 200px), show on scroll up or near top
-    if (scrollY < 100) {
-      navbar.classList.remove('nav-hidden');
-    } else if (scrollDir === 'down' && scrollY > 200) {
-      navbar.classList.add('nav-hidden');
-    } else if (scrollDir === 'up') {
-      navbar.classList.remove('nav-hidden');
-    }
-
-    lastScrollY = scrollY;
-    navTicking  = false;
+    // Never hide the navbar — always keep it visible
+    navbar.classList.remove('nav-hidden');
   }
 
-  window.addEventListener('scroll', () => {
-    if (!navTicking) {
-      requestAnimationFrame(updateNavbar);
-      navTicking = true;
-    }
-  }, { passive: true });
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  updateNavbar(); // run once on load
+
 
   // ============================================
   // 6. MOBILE NAV TOGGLE
