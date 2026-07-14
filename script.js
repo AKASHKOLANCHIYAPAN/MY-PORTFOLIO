@@ -237,33 +237,43 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. NAVBAR — HIDE/SHOW & SCROLL EFFECT
   // ============================================
   const navbar     = document.getElementById('navbar');
-  let lastScrollY  = 0;
-  let ticking      = false;
+  let lastScrollY  = window.scrollY;
+  let navTicking   = false;
+  let scrollDir    = 'down';
 
   function updateNavbar() {
     const scrollY = window.scrollY;
 
+    // Add scrolled class for background
     if (scrollY > 50) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
     }
 
-    if (scrollY > 300) {
-      if (scrollY > lastScrollY + 5)      navbar.classList.add('nav-hidden');
-      else if (scrollY < lastScrollY - 5) navbar.classList.remove('nav-hidden');
-    } else {
+    // Determine scroll direction with hysteresis to prevent flicker
+    const delta = scrollY - lastScrollY;
+    if (Math.abs(delta) > 3) {
+      scrollDir = delta > 0 ? 'down' : 'up';
+    }
+
+    // Hide on scroll down (only after 200px), show on scroll up or near top
+    if (scrollY < 100) {
+      navbar.classList.remove('nav-hidden');
+    } else if (scrollDir === 'down' && scrollY > 200) {
+      navbar.classList.add('nav-hidden');
+    } else if (scrollDir === 'up') {
       navbar.classList.remove('nav-hidden');
     }
 
     lastScrollY = scrollY;
-    ticking     = false;
+    navTicking  = false;
   }
 
   window.addEventListener('scroll', () => {
-    if (!ticking) {
+    if (!navTicking) {
       requestAnimationFrame(updateNavbar);
-      ticking = true;
+      navTicking = true;
     }
   }, { passive: true });
 
@@ -371,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (entry.isIntersecting) {
         const el      = entry.target;
         const target  = parseInt(el.getAttribute('data-count') || '0');
-        const dur     = 2000;
+        const dur     = 1800;
         const start   = performance.now();
 
         function tick(now) {
@@ -386,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
         countObs.unobserve(el);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.15 });
 
   statEls.forEach(s => countObs.observe(s));
 
@@ -531,26 +541,38 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ============================================
-  // 17. PARALLAX — HERO SCROLL
+  // 17. PARALLAX — HERO SCROLL (rAF-throttled for smoothness)
   // ============================================
   const heroContent      = document.getElementById('heroContent');
   const heroImageWrapper = document.getElementById('heroImageWrapper');
+  let   parallaxTicking  = false;
 
-  window.addEventListener('scroll', () => {
-    const scrolled  = window.scrollY;
-    const heroEl    = document.querySelector('.hero');
-    if (!heroEl) return;
+  function updateParallax() {
+    const scrolled = window.scrollY;
+    const heroEl   = document.querySelector('.hero');
+    if (!heroEl) { parallaxTicking = false; return; }
     const heroH = heroEl.offsetHeight;
 
     if (scrolled < heroH) {
-      const factor = scrolled / heroH;
       if (heroContent) {
-        heroContent.style.transform = `translateY(${scrolled * 0.12}px)`;
-        heroContent.style.opacity   = 1 - factor * 0.6;
+        heroContent.style.transform = `translateY(${scrolled * 0.08}px)`;
+        // Keep opacity high so stats remain clearly visible
+        heroContent.style.opacity   = 1 - (scrolled / heroH) * 0.3;
       }
       if (heroImageWrapper) {
-        heroImageWrapper.style.transform = `translateY(${scrolled * 0.06}px)`;
+        heroImageWrapper.style.transform = `translateY(${scrolled * 0.04}px)`;
       }
+    } else {
+      if (heroContent)      { heroContent.style.transform = ''; heroContent.style.opacity = ''; }
+      if (heroImageWrapper) { heroImageWrapper.style.transform = ''; }
+    }
+    parallaxTicking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!parallaxTicking) {
+      requestAnimationFrame(updateParallax);
+      parallaxTicking = true;
     }
   }, { passive: true });
 
