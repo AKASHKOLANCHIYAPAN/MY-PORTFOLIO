@@ -1,585 +1,924 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light" data-motion="3d">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akash K — AI Engineer, Full-Stack Developer &amp; IoT Architect</title>
-  <meta name="description" content="Portfolio of Akash K — a freelance developer and intelligence engineer crafting production-grade AI workflows, full-stack web platforms, and embedded hardware architectures." />
-  <meta name="keywords" content="Akash K, AI Engineer, Machine Learning, Full Stack Developer, IoT, Portfolio" />
+  <title>Akash K — AI Engineer · Full-Stack Developer · IoT Architect</title>
+  <meta name="description" content="A freelance developer and intelligence engineer crafting production-grade AI workflows, full-stack web platforms, and embedded hardware architectures." />
+  <meta name="keywords" content="Akash K, AI Engineer, Full-Stack Developer, IoT Architect, Machine Learning, Autonomous Agents, DueAlign, Robotics, Three.js Portfolio" />
   <meta name="author" content="Akash K" />
+  <meta property="og:title" content="Akash K — AI Engineer · Full-Stack Developer · IoT Architect" />
+  <meta property="og:description" content="Building Autonomous Systems. Bridging AI Agents, Machine Learning, and IoT Automation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" />
 
-  <!-- Fonts: Montserrat, Inter, Geist -->
+  <!-- Inline SVG CAD Crosshair Favicon (zero external request / zero 404) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1116'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2300E5FF' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%230055FF'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4' stroke='%23F5F6F2' stroke-width='1.5'/%3E%3C/svg%3E" />
+
+  <!-- Initialize theme & reduced-motion preference before first paint -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var savedTheme = localStorage.getItem('akash_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          root.setAttribute('data-theme', savedTheme);
+        }
+        var savedMotion = localStorage.getItem('akash_motion');
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (savedMotion === 'static' || savedMotion === '3d') {
+          root.setAttribute('data-motion', savedMotion);
+        } else if (prefersReduced) {
+          root.setAttribute('data-motion', 'static');
+        }
+      } catch (e) {
+        /* Safe fallback when storage is unavailable */
+      }
+    })();
+  </script>
+
+  <!-- Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Material Symbols -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <!-- Three.js r170+ Native ES Module Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
 
-  <!-- ====== PAGE LOADER ====== -->
-  <div class="page-loader" id="pageLoader">
-    <div class="loader-inner">
-      <div class="loader-bar"></div>
-      <div class="loader-text">
-        <span class="loader-char">A</span><span class="loader-char">K</span><span class="loader-char">A</span><span class="loader-char">S</span><span class="loader-char">H</span><span class="loader-char">&nbsp;</span><span class="loader-char">K</span>
-      </div>
-      <div class="loader-subtitle">Loading Experience</div>
+  <!-- Single Persistent Procedural Three.js Canvas -->
+  <canvas id="telemetryCanvas" class="telemetry-canvas" aria-hidden="true"></canvas>
+
+  <!-- Swiss 12-Column Architectural Background Grid -->
+  <div class="swiss-backdrop" aria-hidden="true">
+    <div class="swiss-backdrop-inner">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
     </div>
-    <div class="loader-curtain loader-curtain-left"></div>
-    <div class="loader-curtain loader-curtain-right"></div>
   </div>
 
-  <!-- ====== CUSTOM CURSOR ====== -->
-  <div class="custom-cursor" id="cursor"></div>
-  <div class="cursor-dot-inner" id="cursorDotInner"></div>
+  <!-- ====== STICKY SWISS NAVIGATION & TELEMETRY CONTROL BAR ====== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <!-- Left: Monospaced Brand + Live Status -->
+      <div class="header-left">
+        <a href="#top" class="brand-mark" aria-label="Akash K Home">
+          <span class="brand-code">AKASH K</span>
+        </a>
+        <div class="status-pill" title="Open for freelance projects and engineering partnerships">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Available for Freelance</span>
+        </div>
+      </div>
 
-  <!-- Grain Overlay -->
-  <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- ====== SCROLL PROGRESS ====== -->
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- ====== NAVBAR ====== -->
-  <header class="navbar" id="navbar">
-    <div class="navbar-container">
-      <a href="#" class="navbar-brand">AKASH K</a>
-
-      <!-- Desktop Nav -->
-      <nav class="navbar-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+      <!-- Center: Numbered Split-Text Hover Links -->
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#experience" class="nav-link">
+          <span class="nav-index">01</span>
+          <span class="split-label">
+            <span class="split-primary">Experience</span>
+            <span class="split-clone" aria-hidden="true">Experience</span>
+          </span>
+        </a>
+        <a href="#projects" class="nav-link">
+          <span class="nav-index">02</span>
+          <span class="split-label">
+            <span class="split-primary">Projects</span>
+            <span class="split-clone" aria-hidden="true">Projects</span>
+          </span>
+        </a>
+        <a href="#capabilities" class="nav-link">
+          <span class="nav-index">03</span>
+          <span class="split-label">
+            <span class="split-primary">Capabilities</span>
+            <span class="split-clone" aria-hidden="true">Capabilities</span>
+          </span>
+        </a>
+        <a href="#contact" class="nav-link">
+          <span class="nav-index">04</span>
+          <span class="split-label">
+            <span class="split-primary">Contact</span>
+            <span class="split-clone" aria-hidden="true">Contact</span>
+          </span>
+        </a>
       </nav>
 
-      <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="navbar-cta">
-        <i data-lucide="github"></i>
-        <span>GitHub</span>
-      </a>
+      <!-- Right: Dual-Theme + Motion Control Utility Pill + GitHub -->
+      <div class="header-controls">
+        <div class="utility-pill" role="group" aria-label="Visual Mode Controls">
+          <button
+            type="button"
+            class="utility-btn"
+            id="motionToggle"
+            aria-pressed="true"
+            title="Toggle between 3D Active WebGL and Static Blueprint Mode"
+          >
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z"/>
+              <path d="M8 8L13.5 4.7M8 8V14.5M8 8L2.5 4.7"/>
+            </svg>
+            <span id="motionToggleLabel">3D Active</span>
+          </button>
 
-      <!-- Hamburger -->
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-        <span class="hamburger-line line-1"></span>
-        <span class="hamburger-line line-2"></span>
-        <span class="hamburger-line line-3"></span>
-      </button>
+          <span class="utility-divider" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="utility-btn"
+            id="themeToggle"
+            aria-pressed="false"
+            title="Switch between Blueprint Light and Telemetry Dark"
+          >
+            <svg class="ui-icon theme-icon-light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="8" cy="8" r="3.2"/>
+              <path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M12.7 3.3l-1 1M4.3 11.7l-1 1"/>
+            </svg>
+            <svg class="ui-icon theme-icon-dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M13.2 9.8A5.4 5.4 0 0 1 6.2 2.8a5.4 5.4 0 1 0 7 7Z"/>
+            </svg>
+            <span id="themeToggleLabel">Blueprint Light</span>
+          </button>
+        </div>
+
+        <a
+          href="https://github.com/AKASHKOLANCHIYAPAN"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-pill"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+        <a href="#experience" class="mobile-nav-link"><span>01</span><span>Experience</span></a>
+        <a href="#projects" class="mobile-nav-link"><span>02</span><span>Projects</span></a>
+        <a href="#capabilities" class="mobile-nav-link"><span>03</span><span>Capabilities</span></a>
+        <a href="#contact" class="mobile-nav-link"><span>04</span><span>Contact</span></a>
+        <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">
+          <span>↗</span><span>GitHub Profile</span>
+        </a>
+      </nav>
     </div>
   </header>
 
-  <!-- Mobile Nav Overlay -->
-  <div class="mobile-nav" id="mobileMenu">
-    <a href="#about" class="mobile-nav-link">About</a>
-    <a href="#experience" class="mobile-nav-link">Experience</a>
-    <a href="#projects" class="mobile-nav-link">Projects</a>
-    <a href="#skills" class="mobile-nav-link">Skills</a>
-    <a href="#contact" class="mobile-nav-link">Contact</a>
-    <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub</a>
-  </div>
+  <main id="mainContent">
 
-  <main>
+    <!-- ====== SECTION 00 — HERO (ASYMMETRIC EDITORIAL + PID GYRO 3D STAGE) ====== -->
+    <section class="section hero-section" id="top">
+      <div class="container">
+        <div class="section-meta-bar">
+          <span class="meta-index">00 / TELEMETRY LAB</span>
+          <span class="meta-coords">SYS // PID-NEURAL-CORE · 13.0827° N, 80.2707° E</span>
+        </div>
 
-    <!-- ====== HERO SECTION ====== -->
-    <section class="hero" id="about">
-      <!-- Electric glow background -->
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <!-- Particle Canvas -->
-      <canvas class="hero-particles" id="heroParticles"></canvas>
+        <div class="hero-grid">
+          <!-- Left Editorial Column (7 cols) -->
+          <div class="hero-editorial">
+            <p class="hero-eyebrow">AI ENGINEER · FULL-STACK DEVELOPER · IoT ARCHITECT</p>
 
-      <div class="hero-content-wrapper">
-        <!-- Left: Text Content -->
-        <div class="hero-content" id="heroContent">
-          <div class="hero-badge reveal-up">
-            <span class="badge-dot"></span>
-            <span class="badge-text" id="badgeText"></span>
-          </div>
+            <h1 class="hero-headline">
+              Building Autonomous Systems. Bridging AI Agents, Machine Learning, and IoT Automation.
+            </h1>
 
-          <h1 class="hero-headline">
-            <span class="line"><span class="line-inner">Building <span class="accent-electric">Autonomous</span></span></span>
-            <span class="line"><span class="line-inner"><span class="accent-lime">Systems.</span> Bridging AI</span></span>
-            <span class="line"><span class="line-inner">Agents, Machine Learning,</span></span>
-            <span class="line"><span class="line-inner">and IoT Automation.</span></span>
-          </h1>
+            <p class="hero-lead">
+              A freelance developer and intelligence engineer crafting production-grade AI workflows, full-stack web platforms, and embedded hardware architectures.
+            </p>
 
-          <p class="hero-description reveal-up-delay">
-            A freelance developer and intelligence engineer crafting production-grade AI workflows, full-stack web platforms, and embedded hardware architectures.
-          </p>
+            <a href="#agency-contact" class="agency-badge">
+              <svg class="duealign-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="18" rx="1"/>
+                <rect x="13" y="3" width="8" height="18" rx="1"/>
+                <path d="M7 8h0M17 16h0" stroke-linecap="round" stroke-width="2.4"/>
+              </svg>
+              <span>Founder of DueAlign — Remote Digital &amp; Engineering Agency</span>
+              <span class="agency-arrow" aria-hidden="true">↗</span>
+            </a>
 
-          <div class="hero-tagline reveal-up-delay">
-            <span class="tagline-dash">—</span>
-            <span>I founded a remote service providing agency called
-              <a href="#contact" class="tagline-link tagline-brand">
-                <img src="duealign-logo.jpeg" alt="DueAlign" class="duealign-logo-inline" />
-                DueAlign
+            <div class="hero-ctas">
+              <a href="#experience" class="btn btn-primary">
+                <span>Explore Systems</span>
+                <span aria-hidden="true">↓</span>
               </a>
-            </span>
+              <a
+                href="https://www.linkedin.com/in/akash-k-74ba7b326"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://github.com/AKASHKOLANCHIYAPAN"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Live Metrics Strip -->
+            <div class="metrics-strip" aria-label="Key Engineering Metrics">
+              <div class="metric-cell">
+                <div class="metric-value" data-count-target="6" data-count-pad="2" data-count-suffix="+">06+</div>
+                <div class="metric-label">Production Systems</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-value" data-count-target="3" data-count-pad="2" data-count-suffix="">03</div>
+                <div class="metric-label">Core AI &amp; Robotics Builds</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-value" data-count-target="8.68" data-count-decimals="2" data-count-suffix="">8.68</div>
+                <div class="metric-label">CGPA (B.Tech AI &amp; DS)</div>
+              </div>
+            </div>
           </div>
 
-          <div class="hero-actions reveal-up-delay-2">
-            <a href="#projects" class="btn-primary">
-              <span>Explore Portfolio</span>
-              <i data-lucide="arrow-down-right"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/akash-k-74ba7b326" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-              <i data-lucide="linkedin"></i>
-              <span>LinkedIn</span>
-            </a>
-          </div>
+          <!-- Right 3D PID Gyro Stage (5 cols) -->
+          <div class="hero-stage-col">
+            <div class="cad-frame hero-cad-frame">
+              <div class="cad-hud-top">
+                <span class="cad-tag">CAD // PID-GYRO-CORE</span>
+                <span class="cad-telemetry" id="heroPidTelemetry">Kp 4.4 · Kd 1.6 · ERR +0.00°</span>
+              </div>
 
-          <div class="hero-stats reveal-up-delay-3">
-            <div class="hero-stat">
-              <span class="stat-value" data-count="6">0+</span>
-              <span class="stat-label">Projects Delivered</span>
-            </div>
-            <div class="hero-stat">
-              <span class="stat-value" data-count="3">0+</span>
-              <span class="stat-label">AI Systems Built</span>
-            </div>
-            <div class="hero-stat">
-              <span class="stat-value" data-count="2">0+</span>
-              <span class="stat-label">Freelance Clients</span>
-            </div>
-          </div>
-        </div>
+              <!-- Scissored Three.js Viewport Target + Static SVG Blueprint Fallback -->
+              <div
+                class="cad-stage hero-stage"
+                id="heroStage"
+                role="img"
+                tabindex="0"
+                aria-label="Interactive 3D PID-Stabilized Neural Gyro Core. Move cursor to disturb balance, click to pulse nodes."
+              >
+                <span class="corner corner-tl" aria-hidden="true">+</span>
+                <span class="corner corner-tr" aria-hidden="true">+</span>
+                <span class="corner corner-bl" aria-hidden="true">+</span>
+                <span class="corner corner-br" aria-hidden="true">+</span>
 
-        <!-- Right: Image -->
-        <div class="hero-image-wrapper" id="heroImageWrapper">
-          <!-- Glow halo behind image -->
-          <div class="image-glow-halo" aria-hidden="true"></div>
-          <div class="hero-image-frame">
-            <img src="AKASH-IMAGE.jpeg" alt="Akash K — AI Engineer and Full-Stack Developer" />
-            <div class="image-scan-line" aria-hidden="true"></div>
-          </div>
-          <!-- Orbit ring -->
-          <div class="hero-orbit" aria-hidden="true">
-            <div class="orbit-dot"></div>
-          </div>
-          <!-- Floating labels -->
-          <div class="float-card float-card-1">
-            <span class="material-symbols-outlined">psychology</span>
-            <span>AI &amp; ML Engineer</span>
-          </div>
-          <div class="float-card float-card-2">
-            <span class="material-symbols-outlined">memory</span>
-            <span>IoT Architect</span>
+                <!-- Crisp Static Blueprint Fallback Schematic -->
+                <div class="static-blueprint" id="heroStaticBlueprint" aria-hidden="true">
+                  <svg viewBox="0 0 360 360" fill="none" class="blueprint-svg">
+                    <circle cx="180" cy="180" r="136" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+                    <circle cx="180" cy="180" r="108" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+                    <ellipse cx="180" cy="180" rx="108" ry="44" transform="rotate(-24 180 180)" stroke="var(--accent)" stroke-width="1.3"/>
+                    <ellipse cx="180" cy="180" rx="108" ry="44" transform="rotate(32 180 180)" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
+                    <polygon points="180,126 226,154 226,206 180,234 134,206 134,154" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent-soft)"/>
+                    <line x1="180" y1="126" x2="180" y2="234" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
+                    <line x1="134" y1="154" x2="226" y2="206" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
+                    <line x1="226" y1="154" x2="134" y2="206" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
+                    <circle cx="88" cy="112" r="5" fill="var(--status)"/>
+                    <circle cx="282" cy="134" r="5" fill="var(--accent)"/>
+                    <circle cx="192" cy="288" r="5" fill="var(--amber)"/>
+                    <path d="M88 112L180 180L282 134M180 180L192 288" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                  </svg>
+                </div>
+
+                <div class="cad-hud-bottom">
+                  <span id="heroPidState">EQUILIBRIUM LOCK</span>
+                  <span id="heroPulseCount">NODES: 03 AGENTS</span>
+                </div>
+              </div>
+            </div>
+            <p class="stage-caption">Move cursor to disturb PID balance. Click to pulse nodes.</p>
           </div>
         </div>
       </div>
 
-      <!-- Scroll indicator -->
-      <div class="scroll-indicator">
-        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-        <span>Scroll to explore</span>
+      <!-- Kinetic Marquee Divider -->
+      <div class="marquee-divider" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>AI ENGINEER</span><span class="mq-dot">◆</span>
+            <span>FULL-STACK DEVELOPER</span><span class="mq-dot">◆</span>
+            <span>IoT ARCHITECT</span><span class="mq-dot">◆</span>
+            <span>MACHINE LEARNING</span><span class="mq-dot">◆</span>
+            <span>DEEP LEARNING</span><span class="mq-dot">◆</span>
+            <span>ROBOTICS</span><span class="mq-dot">◆</span>
+          </div>
+          <div class="marquee-group">
+            <span>AI ENGINEER</span><span class="mq-dot">◆</span>
+            <span>FULL-STACK DEVELOPER</span><span class="mq-dot">◆</span>
+            <span>IoT ARCHITECT</span><span class="mq-dot">◆</span>
+            <span>MACHINE LEARNING</span><span class="mq-dot">◆</span>
+            <span>DEEP LEARNING</span><span class="mq-dot">◆</span>
+            <span>ROBOTICS</span><span class="mq-dot">◆</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ====== MARQUEE ====== -->
-    <div class="marquee-banner" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-content">
-          <span>AI ENGINEER</span><span class="mq-sep">◆</span>
-          <span>FULL-STACK DEVELOPER</span><span class="mq-sep">◆</span>
-          <span>IoT ARCHITECT</span><span class="mq-sep">◆</span>
-          <span>MACHINE LEARNING</span><span class="mq-sep">◆</span>
-          <span>DEEP LEARNING</span><span class="mq-sep">◆</span>
-          <span>ROBOTICS</span><span class="mq-sep">◆</span>
-          <span>AI ENGINEER</span><span class="mq-sep">◆</span>
-          <span>FULL-STACK DEVELOPER</span><span class="mq-sep">◆</span>
-          <span>IoT ARCHITECT</span><span class="mq-sep">◆</span>
-          <span>MACHINE LEARNING</span><span class="mq-sep">◆</span>
-          <span>DEEP LEARNING</span><span class="mq-sep">◆</span>
-          <span>ROBOTICS</span><span class="mq-sep">◆</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ====== EXPERIENCE SECTION ====== -->
-    <section class="section experience-section" id="experience">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-label reveal-clip">Resume &amp; Milestones</span>
-          <h2 class="section-title reveal-clip">Featured Experience<br />&amp; Technical Projects</h2>
-          <p class="section-subtitle reveal-blur">A curated timeline of my most impactful engineering milestones — from industry internships to production AI systems.</p>
+    <!-- ====== SECTION 01 — FEATURED EXPERIENCE & CORE AI MILESTONES ====== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header-grid">
+          <div class="section-index-col">
+            <span class="section-num">01</span>
+          </div>
+          <div class="section-title-col">
+            <p class="section-eyebrow">EXPERIENCE &amp; CORE AI MILESTONES</p>
+            <h2 class="section-title">Featured Experience &amp; Core AI Engineering</h2>
+          </div>
         </div>
 
-        <div class="timeline">
-          <div class="timeline-line">
-            <div class="timeline-line-fill" id="timelineFill"></div>
-          </div>
-
-          <!-- Milestone 1 -->
-          <div class="timeline-item reveal-slide">
-            <div class="timeline-dot">
-              <div class="dot-pulse"></div>
-            </div>
-            <div class="timeline-card glass-card">
-              <div class="timeline-date">May 2026 — June 2026</div>
-              <h3 class="timeline-title">Machine Learning Intern</h3>
-              <p class="timeline-org">Scow Tech Solutions · ID: STS412</p>
-              <p class="timeline-desc">Gained practical, real-world industry and machine learning exposure to build AI-based applications and related technical projects under the guidance of the engineering team. Contributed directly to active industrial workflows, translating theoretical concepts into applied technical solutions.</p>
-              <div class="tag-row">
-                <span class="chip">Machine Learning</span>
-                <span class="chip">Python</span>
-                <span class="chip">AI Applications</span>
-                <span class="chip">Industry Workflows</span>
+        <div class="split-stage-layout">
+          <!-- Left: Editorial Timeline (7 cols) -->
+          <div class="timeline-list" id="milestoneList">
+            <!-- Milestone 1 -->
+            <article
+              class="milestone-card reveal-item is-active"
+              data-schematic="ml-intern"
+              data-schematic-title="SCOW TECH ML WORKFLOW"
+              data-schematic-code="SCHEMATIC // STS412"
+              data-schematic-desc="3-stage industrial ML pipeline: ingestion, feature calibration, and deployed inference endpoint."
+              tabindex="0"
+            >
+              <div class="milestone-top">
+                <span class="mono-pill">May 2026 — June 2026</span>
+                <span class="mono-id">ID: STS412</span>
               </div>
-            </div>
-          </div>
-
-          <!-- Milestone 2 -->
-          <div class="timeline-item reveal-slide">
-            <div class="timeline-dot">
-              <div class="dot-pulse"></div>
-            </div>
-            <div class="timeline-card glass-card">
-              <div class="timeline-date">Jan 2026 — Mar 2026</div>
-              <h3 class="timeline-title">Autonomous Multi-Agent System</h3>
-              <p class="timeline-org">Core AI Project</p>
-              <p class="timeline-desc">Architected a fully autonomous, three-agent AI framework for real-time trend monitoring and digital content distribution over social media channels.</p>
-              <div class="tag-row">
-                <span class="chip">Python</span>
-                <span class="chip">Groq</span>
-                <span class="chip">LLaMA</span>
-                <span class="chip">SQLite</span>
-                <span class="chip">GitHub Actions</span>
-                <span class="chip">RSS Feeds</span>
+              <h3 class="card-title">Machine Learning Intern — Scow Tech Solutions</h3>
+              <p class="card-summary">
+                Gained practical industry ML exposure building AI-based applications and contributing directly to active industrial engineering workflows, translating theory into deployed technical solutions.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Python</span>
+                <span class="tag">AI Applications</span>
+                <span class="tag">Industry Workflows</span>
               </div>
-              <ul class="highlight-list">
+            </article>
+
+            <!-- Milestone 2 -->
+            <article
+              class="milestone-card reveal-item"
+              data-schematic="multi-agent"
+              data-schematic-title="MULTI-AGENT DATA-FLOW TRIANGLE"
+              data-schematic-code="SCHEMATIC // AGENT-NET-03"
+              data-schematic-desc="3-node orbiting autonomous agent triangle streaming RSS, Groq LLaMA, and multi-channel broadcasts."
+              tabindex="0"
+            >
+              <div class="milestone-top">
+                <span class="mono-pill">Jan 2026 — Mar 2026</span>
+                <span class="mono-id">CORE AI PROJECT</span>
+              </div>
+              <h3 class="card-title">Autonomous Multi-Agent System — Core AI Project</h3>
+              <p class="card-summary">
+                Fully autonomous three-agent AI framework for real-time trend monitoring and automated social media distribution, deployed serverless at zero cost.
+              </p>
+              <ul class="arch-bullets">
                 <li>
-                  <span class="material-symbols-outlined hl-icon">check_circle</span>
-                  <span>Built a Trend Detection Agent to parse live Google News RSS feeds for real-time trend detection.</span>
+                  <strong>Trend Detection Agent:</strong> Parses live Google News RSS feeds for real-time topic detection.
                 </li>
                 <li>
-                  <span class="material-symbols-outlined hl-icon">check_circle</span>
-                  <span>Engineered a Content Creation Agent utilizing Groq-hosted LLaMA models featuring self-review validation algorithms for high-quality caption generation.</span>
+                  <strong>Content Creation Agent:</strong> Uses Groq-hosted LLaMA models with self-review validation algorithms for caption generation.
                 </li>
                 <li>
-                  <span class="material-symbols-outlined hl-icon">check_circle</span>
-                  <span>Developed a Distribution Agent executing automated multi-platform broadcasting via Telegram and Instagram APIs. Deployed serverless on GitHub Actions for zero-cost execution.</span>
+                  <strong>Distribution Agent:</strong> Automates multi-platform broadcasting via Telegram and Instagram APIs on GitHub Actions.
                 </li>
               </ul>
-            </div>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">Groq</span>
+                <span class="tag">LLaMA</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">RSS Feeds</span>
+              </div>
+            </article>
+
+            <!-- Milestone 3 -->
+            <article
+              class="milestone-card reveal-item"
+              data-schematic="cnn-paddy"
+              data-schematic-title="CNN FEATURE PLANE SCANNER"
+              data-schematic-code="SCHEMATIC // CONV-LAYER-STACK"
+              data-schematic-desc="Layered translucent 3D neural network feature planes scanning an agricultural paddy grain grid."
+              tabindex="0"
+            >
+              <div class="milestone-top">
+                <span class="mono-pill">Jan 2025 — Jul 2025</span>
+                <span class="mono-id">DEEP LEARNING PROJECT</span>
+              </div>
+              <h3 class="card-title">CNN-Powered Paddy Variety Detector — Deep Learning Project</h3>
+              <p class="card-summary">
+                Custom Convolutional Neural Network trained on a high-resolution agricultural dataset to classify distinct paddy grain varieties. Showcased live at the AI/ML Exhibition via an interactive Streamlit web app for instant upload predictions.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">Deep Learning (CNNs)</span>
+                <span class="tag">Preprocessing &amp; Augmentation</span>
+                <span class="tag">Streamlit</span>
+              </div>
+            </article>
           </div>
 
-          <!-- Milestone 3 -->
-          <div class="timeline-item reveal-slide">
-            <div class="timeline-dot">
-              <div class="dot-pulse"></div>
-            </div>
-            <div class="timeline-card glass-card">
-              <div class="timeline-date">Jan 2025 — Jul 2025</div>
-              <h3 class="timeline-title">CNN-Powered Paddy Variety Detector</h3>
-              <p class="timeline-org">Deep Learning Project</p>
-              <p class="timeline-desc">Built and trained a custom Convolutional Neural Network to classify multiple distinct paddy grain varieties using a custom high-resolution agricultural dataset.</p>
-              <div class="tag-row">
-                <span class="chip">Python</span>
-                <span class="chip">Deep Learning (CNNs)</span>
-                <span class="chip">Preprocessing &amp; Augmentation</span>
-                <span class="chip">Streamlit</span>
+          <!-- Right: Sticky 3D CAD Preview Viewport for Core AI & Experience (5 cols) -->
+          <aside class="sticky-stage-col" aria-label="Core AI 3D Schematic Preview">
+            <div class="cad-frame sticky-cad-frame">
+              <div class="cad-hud-top">
+                <span class="cad-tag" id="milestoneSchematicCode">SCHEMATIC // STS412</span>
+                <span class="cad-telemetry" id="milestoneSchematicTitle">SCOW TECH ML WORKFLOW</span>
               </div>
-              <ul class="highlight-list">
-                <li>
-                  <span class="material-symbols-outlined hl-icon">check_circle</span>
-                  <span>Showcased live at the AI/ML Exhibition, featuring an interactive Streamlit web application deployment allowing instant predictions from image uploads.</span>
-                </li>
-              </ul>
+
+              <div class="cad-stage blueprint-stage" id="milestoneStage">
+                <span class="corner corner-tl" aria-hidden="true">+</span>
+                <span class="corner corner-tr" aria-hidden="true">+</span>
+                <span class="corner corner-bl" aria-hidden="true">+</span>
+                <span class="corner corner-br" aria-hidden="true">+</span>
+
+                <div class="static-blueprint" id="milestoneStaticBlueprint" aria-hidden="true"></div>
+
+                <div class="cad-hud-bottom">
+                  <span id="milestoneSchematicMode">ACTIVE MODEL: STS412</span>
+                  <span>HOVER / SELECT ROW</span>
+                </div>
+              </div>
+
+              <div class="cad-footer-panel">
+                <p class="cad-desc" id="milestoneSchematicDesc">
+                  3-stage industrial ML pipeline: ingestion, feature calibration, and deployed inference endpoint.
+                </p>
+                <div class="schematic-switcher" role="group" aria-label="Select Core AI Schematic">
+                  <button type="button" class="mini-pill is-active" data-milestone-trigger="ml-intern">01.A STS412</button>
+                  <button type="button" class="mini-pill" data-milestone-trigger="multi-agent">01.B Multi-Agent</button>
+                  <button type="button" class="mini-pill" data-milestone-trigger="cnn-paddy">01.C CNN Paddy</button>
+                </div>
+              </div>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ====== PROJECTS SECTION ====== -->
-    <section class="section projects-section" id="projects">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-label reveal-clip">Freelance &amp; Client Works</span>
-          <h2 class="section-title reveal-clip">Selected Projects<br />&amp; Competitive Works</h2>
-          <p class="section-subtitle reveal-blur">An architectural overview of freelance platforms, embedded systems, and competitive achievements.</p>
+    <!-- ====== SECTION 02 — SELECTED PROJECTS & COMPETITIVE WORKS ====== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header-grid">
+          <div class="section-index-col">
+            <span class="section-num">02</span>
+          </div>
+          <div class="section-title-col">
+            <p class="section-eyebrow">FREELANCE PLATFORMS, ROBOTICS &amp; COMPETITIVE WORKS</p>
+            <h2 class="section-title">Selected Projects &amp; Competitive Works</h2>
+          </div>
         </div>
 
-        <div class="projects-grid">
+        <!-- Filter Pills Bar -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
+          <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+            All <span class="pill-count">(6)</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="fullstack" aria-pressed="false">
+            Full-Stack <span class="pill-count">(2)</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="iot" aria-pressed="false">
+            IoT &amp; Robotics <span class="pill-count">(2)</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="data-brand" aria-pressed="false">
+            Data &amp; Brand <span class="pill-count">(2)</span>
+          </button>
+        </div>
 
-          <!-- Project 1 -->
-          <div class="project-card glass-card" data-tilt>
-            <div class="project-card-glow"></div>
-            <div class="project-icon-wrap icon-blue">
-              <span class="material-symbols-outlined">language</span>
-            </div>
-            <span class="project-role">Freelance Web Developer · Feb 2026 — Present</span>
-            <h3 class="project-title">Full-Stack Platform — CEFM Ministries</h3>
-            <p class="project-desc">Engineered a high-performance, fully responsive web application featuring live streaming API integrations, interactive prayer walls, administrative church directories, donation support, and modern glassmorphism dashboards. Optimized for seamless community accessibility.</p>
-            <span class="project-number">01</span>
+        <div class="split-stage-layout">
+          <!-- Left: Numbered Editorial Rows 01-06 (7 cols) -->
+          <div class="project-rows" id="projectRows">
+            <!-- 01 -->
+            <article
+              class="project-row reveal-item is-active"
+              data-category="fullstack"
+              data-schematic="cefm"
+              data-schematic-code="CAD // UI-LAYERS-01"
+              data-schematic-title="CEFM MODULAR UI ARCHITECTURE"
+              data-schematic-desc="Modular floating wireframe UI architecture layers with live streaming node and glassmorphic dashboard planes."
+              tabindex="0"
+            >
+              <div class="row-index">01</div>
+              <div class="row-body">
+                <div class="row-meta">
+                  <span class="row-role">Freelance Web Developer · Feb 2026 — Present</span>
+                  <span class="row-cat">Full-Stack</span>
+                </div>
+                <h3 class="row-title">CEFM Ministries — Full-Stack Platform</h3>
+                <p class="row-desc">
+                  High-performance responsive web app with live streaming API integrations, interactive prayer walls, church directories, donation support, and glassmorphism dashboards.
+                </p>
+              </div>
+              <div class="row-cue" aria-hidden="true">CAD ↗</div>
+            </article>
+
+            <!-- 02 -->
+            <article
+              class="project-row reveal-item"
+              data-category="fullstack"
+              data-schematic="kumaran"
+              data-schematic-code="CAD // UI-LAYERS-02"
+              data-schematic-title="KUMARAN SILKS E-COMMERCE MATRIX"
+              data-schematic-desc="Modular multi-language wireframe UI layers with responsive product matrix and instant locale switching planes."
+              tabindex="0"
+            >
+              <div class="row-index">02</div>
+              <div class="row-body">
+                <div class="row-meta">
+                  <span class="row-role">Freelance Web Developer</span>
+                  <span class="row-cat">Full-Stack</span>
+                </div>
+                <h3 class="row-title">Kumaran Silks and Sarees — E-Commerce Architecture</h3>
+                <p class="row-desc">
+                  Minimalist multi-language e-commerce platform with instant client-side language toggling, fluid navigation, and responsive product grids.
+                </p>
+              </div>
+              <div class="row-cue" aria-hidden="true">CAD ↗</div>
+            </article>
+
+            <!-- 03 -->
+            <article
+              class="project-row reveal-item"
+              data-category="iot"
+              data-schematic="self-balancing"
+              data-schematic-code="CAD // PID-CHASSIS-03"
+              data-schematic-title="SELF-BALANCING INVERTED PENDULUM"
+              data-schematic-desc="Wireframe 2-wheeled inverted pendulum chassis with Arduino Nano + MPU6050 IMU oscillating and stabilizing via real-time PID."
+              tabindex="0"
+            >
+              <div class="row-index">03</div>
+              <div class="row-body">
+                <div class="row-meta">
+                  <span class="row-role">IoT &amp; Hardware Developer</span>
+                  <span class="row-cat">IoT &amp; Robotics</span>
+                </div>
+                <h3 class="row-title">Self-Balancing Robot — Embedded Engineering</h3>
+                <p class="row-desc">
+                  Autonomous self-balancing chassis built from scratch with Arduino Nano + MPU6050 IMU, real-time PID control logic, and custom PCB with integrated buck converters.
+                </p>
+              </div>
+              <div class="row-cue" aria-hidden="true">CAD ↗</div>
+            </article>
+
+            <!-- 04 -->
+            <article
+              class="project-row reveal-item"
+              data-category="data-brand"
+              data-schematic="protoberg"
+              data-schematic-code="CAD // IOT-CUBE-04"
+              data-schematic-title="PROTOBERG CIRCUIT CUBE"
+              data-schematic-desc="Isometric IoT circuit cube and modular component lattice representing the PROTOBERG AIoT simulation identity."
+              tabindex="0"
+            >
+              <div class="row-index">04</div>
+              <div class="row-body">
+                <div class="row-meta">
+                  <span class="row-role">Brand &amp; System Identity Designer</span>
+                  <span class="row-cat">Data &amp; Brand</span>
+                </div>
+                <h3 class="row-title">PROTOBERG — Startup Branding System</h3>
+                <p class="row-desc">
+                  Minimalist digital visual identity, logo, and foundational architecture for an IoT and AIoT component simulation ecosystem.
+                </p>
+              </div>
+              <div class="row-cue" aria-hidden="true">CAD ↗</div>
+            </article>
+
+            <!-- 05 -->
+            <article
+              class="project-row reveal-item"
+              data-category="data-brand"
+              data-schematic="powerbi"
+              data-schematic-code="CAD // BAR-MATRIX-05"
+              data-schematic-title="POWER BI TELEMETRY BAR-MATRIX"
+              data-schematic-desc="Isometric 3D telemetry bar-matrix and moving-average trend curve tracking district health indicators."
+              tabindex="0"
+            >
+              <div class="row-index">05</div>
+              <div class="row-body">
+                <div class="row-meta">
+                  <span class="row-role">Data Analyst · Sep 2024 — Nov 2024</span>
+                  <span class="row-cat">Data &amp; Brand</span>
+                </div>
+                <h3 class="row-title">COVID-19 District-Wise Interactive Dashboard</h3>
+                <p class="row-desc">
+                  Interactive Power BI dashboard analyzing cases, deaths, and moving averages across districts with custom metrics.
+                </p>
+              </div>
+              <div class="row-cue" aria-hidden="true">CAD ↗</div>
+            </article>
+
+            <!-- 06 -->
+            <article
+              class="project-row reveal-item"
+              data-category="iot"
+              data-schematic="eyantra"
+              data-schematic-code="CAD // EYANTRA-RIG-06"
+              data-schematic-title="E-YANTRA ROBOTIC TESTBED"
+              data-schematic-desc="Articulated multi-axis embedded robotics testbed wireframe calibrated for IIT Bombay Stage-2 national challenges."
+              tabindex="0"
+            >
+              <div class="row-index">06</div>
+              <div class="row-body">
+                <div class="row-meta">
+                  <span class="row-role">National Competition · 2025 — 2026</span>
+                  <span class="row-cat">IoT &amp; Robotics</span>
+                </div>
+                <h3 class="row-title">IIT Bombay E-Yantra Robotic Competition</h3>
+                <p class="row-desc">
+                  Stage-2 National Participant in IIT Bombay’s advanced multi-disciplinary embedded robotics testing program.
+                </p>
+              </div>
+              <div class="row-cue" aria-hidden="true">CAD ↗</div>
+            </article>
           </div>
 
-          <!-- Project 2 -->
-          <div class="project-card glass-card" data-tilt>
-            <div class="project-card-glow"></div>
-            <div class="project-icon-wrap icon-teal">
-              <span class="material-symbols-outlined">shopping_bag</span>
-            </div>
-            <span class="project-role">Freelance Web Developer</span>
-            <h3 class="project-title">E-Commerce Architecture — Kumaran Silks and Sarees</h3>
-            <p class="project-desc">Developed a minimalist multi-language e-commerce platform incorporating instant client-side language toggling, fluid navigation, and responsive product collection grids designed to elevate local and international retail engagement.</p>
-            <span class="project-number">02</span>
-          </div>
+          <!-- Right: Sticky Interactive 3D Blueprint Viewport (5 cols) -->
+          <aside class="sticky-stage-col" aria-label="Interactive 3D Project Blueprint Viewport">
+            <div class="cad-frame sticky-cad-frame">
+              <div class="cad-hud-top">
+                <span class="cad-tag" id="projectSchematicCode">CAD // UI-LAYERS-01</span>
+                <span class="cad-telemetry" id="projectSchematicTitle">CEFM MODULAR UI ARCHITECTURE</span>
+              </div>
 
-          <!-- Project 3 -->
-          <div class="project-card glass-card" data-tilt>
-            <div class="project-card-glow"></div>
-            <div class="project-icon-wrap icon-lime">
-              <span class="material-symbols-outlined">developer_board</span>
-            </div>
-            <span class="project-role">IoT &amp; Hardware Developer</span>
-            <h3 class="project-title">Embedded Engineering — Self-Balancing Robot</h3>
-            <p class="project-desc">Designed and built an autonomous self-balancing robotic chassis from scratch utilizing an Arduino Nano and MPU6050 accelerometer/gyroscope. Authored real-time PID control logic and created a custom PCB with integrated buck converters for stable voltage regulation.</p>
-            <span class="project-number">03</span>
-          </div>
+              <div class="cad-stage blueprint-stage" id="projectStage">
+                <span class="corner corner-tl" aria-hidden="true">+</span>
+                <span class="corner corner-tr" aria-hidden="true">+</span>
+                <span class="corner corner-bl" aria-hidden="true">+</span>
+                <span class="corner corner-br" aria-hidden="true">+</span>
 
-          <!-- Project 4 -->
-          <div class="project-card glass-card" data-tilt>
-            <div class="project-card-glow"></div>
-            <div class="project-icon-wrap icon-purple">
-              <span class="material-symbols-outlined">palette</span>
-            </div>
-            <span class="project-role">Brand &amp; System Identity Designer</span>
-            <h3 class="project-title">Startup Branding System — PROTOBERG</h3>
-            <p class="project-desc">Designed the minimalist digital visual identity, logo, and foundational architectural structure for PROTOBERG, an innovative emerging ecosystem specializing in IoT and AIoT component simulation.</p>
-            <span class="project-number">04</span>
-          </div>
+                <div class="static-blueprint" id="projectStaticBlueprint" aria-hidden="true"></div>
 
-          <!-- Project 5 -->
-          <div class="project-card glass-card" data-tilt>
-            <div class="project-card-glow"></div>
-            <div class="project-icon-wrap icon-orange">
-              <span class="material-symbols-outlined">bar_chart</span>
-            </div>
-            <span class="project-role">Data Analyst · Sep 2024 — Nov 2024</span>
-            <h3 class="project-title">COVID-19 District-Wise Interactive Dashboard</h3>
-            <p class="project-desc">Created an interactive data visualization dashboard built using Power BI to analyze and visualize cases, deaths, and moving averages across districts, translating raw health data into actionable insights using custom metrics and dynamic graphs.</p>
-            <span class="project-number">05</span>
-          </div>
+                <div class="cad-hud-bottom">
+                  <span id="projectSchematicIndex">INDEX // 01 OF 06</span>
+                  <span>MORPHING VIEWPORT</span>
+                </div>
+              </div>
 
-          <!-- Project 6 -->
-          <div class="project-card glass-card" data-tilt>
-            <div class="project-card-glow"></div>
-            <div class="project-icon-wrap icon-gold">
-              <span class="material-symbols-outlined">emoji_events</span>
+              <div class="cad-footer-panel">
+                <p class="cad-desc" id="projectSchematicDesc">
+                  Modular floating wireframe UI architecture layers with live streaming node and glassmorphic dashboard planes.
+                </p>
+              </div>
             </div>
-            <span class="project-role">National Competition · 2025 — 2026</span>
-            <h3 class="project-title">IIT Bombay E-Yantra Robotic Competition</h3>
-            <p class="project-desc">Recognized as a Stage-2 National Participant in the IIT Bombay E-Yantra competition — a competitive, advanced embedded robotics testing program requiring multi-disciplinary engineering skills.</p>
-            <span class="project-number">06</span>
-          </div>
-
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ====== SKILLS & EDUCATION SECTION ====== -->
-    <section class="section skills-section" id="skills">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-label reveal-clip">Capabilities</span>
-          <h2 class="section-title reveal-clip">Technical Matrix<br />&amp; Education</h2>
-          <p class="section-subtitle reveal-blur">A breakdown of core competencies across AI, hardware, and modern web development.</p>
-        </div>
-
-        <div class="skills-grid">
-          <!-- AI -->
-          <div class="skill-card glass-card" data-tilt>
-            <div class="skill-icon-wrap ai-icon">
-              <span class="material-symbols-outlined">psychology</span>
-            </div>
-            <h3 class="skill-cat-title">Artificial Intelligence</h3>
-            <div class="skill-tags">
-              <span class="skill-chip">Autonomous AI Agents</span>
-              <span class="skill-chip">Machine Learning</span>
-              <span class="skill-chip">Deep Learning (CNNs)</span>
-              <span class="skill-chip">Prompt Engineering</span>
-              <span class="skill-chip">Large Language Models</span>
-              <span class="skill-chip">AI Workflows</span>
-            </div>
+    <!-- ====== SECTION 03 — TECHNICAL MATRIX, EDUCATION & CERTIFICATIONS ====== -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-header-grid">
+          <div class="section-index-col">
+            <span class="section-num">03</span>
           </div>
-
-          <!-- Hardware -->
-          <div class="skill-card glass-card" data-tilt>
-            <div class="skill-icon-wrap hw-icon">
-              <span class="material-symbols-outlined">memory</span>
-            </div>
-            <h3 class="skill-cat-title">Hardware &amp; IoT</h3>
-            <div class="skill-tags">
-              <span class="skill-chip">Embedded Systems</span>
-              <span class="skill-chip">Arduino Architecture</span>
-              <span class="skill-chip">PCB Design</span>
-              <span class="skill-chip">Robotics</span>
-              <span class="skill-chip">Sensor Fusion (MPU6050)</span>
-              <span class="skill-chip">PID Tuning</span>
-            </div>
-          </div>
-
-          <!-- Web -->
-          <div class="skill-card glass-card" data-tilt>
-            <div class="skill-icon-wrap web-icon">
-              <span class="material-symbols-outlined">code</span>
-            </div>
-            <h3 class="skill-cat-title">Web Development</h3>
-            <div class="skill-tags">
-              <span class="skill-chip">Node.js</span>
-              <span class="skill-chip">React</span>
-              <span class="skill-chip">Next.js</span>
-              <span class="skill-chip">UI/UX Design</span>
-              <span class="skill-chip">Glassmorphism</span>
-              <span class="skill-chip">Responsive Architecture</span>
-              <span class="skill-chip">Git / GitHub</span>
-            </div>
+          <div class="section-title-col">
+            <p class="section-eyebrow">TECHNICAL MATRIX, EDUCATION &amp; CERTIFICATIONS</p>
+            <h2 class="section-title">Capabilities &amp; Verified Credentials</h2>
           </div>
         </div>
 
-        <!-- Education Block -->
-        <div class="education-block glass-card reveal-blur">
-          <div class="education-grid">
-            <div class="edu-main">
-              <span class="section-label" style="color: var(--electric-blue);">Education</span>
-              <h3 class="edu-degree">B.Tech in Artificial Intelligence &amp; Data Science</h3>
-              <p class="edu-institution">Jeppiaar Institute Of Technology</p>
-              <p class="edu-year">2024 — 2028</p>
-              <div class="edu-cgpa">
-                <span class="material-symbols-outlined">star</span>
-                CGPA: 8.68 / 10
-              </div>
+        <!-- Swiss Hairline Bento Grid -->
+        <div class="bento-grid">
+          <!-- Pillar 1: Artificial Intelligence -->
+          <article class="bento-cell pillar-cell reveal-item">
+            <div class="cell-head">
+              <span class="cell-code">03.1 // AI</span>
+              <svg class="cell-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <circle cx="10" cy="10" r="3"/>
+                <circle cx="4" cy="5" r="1.5"/>
+                <circle cx="16" cy="5" r="1.5"/>
+                <circle cx="4" cy="15" r="1.5"/>
+                <circle cx="16" cy="15" r="1.5"/>
+                <path d="M5.2 6.1L7.8 8.2M14.8 6.1L12.2 8.2M5.2 13.9L7.8 11.8M14.8 13.9L12.2 11.8"/>
+              </svg>
             </div>
-            <div class="edu-certs">
-              <p class="certs-title">Trainings &amp; Certifications</p>
-              <div class="certs-list">
-                <div class="cert-item">
-                  <span class="material-symbols-outlined cert-icon">verified</span>
-                  <span>Database Management System — NPTEL Swayam</span>
-                </div>
-                <div class="cert-item">
-                  <span class="material-symbols-outlined cert-icon">verified</span>
-                  <span>Python for Data Science — NPTEL Swayam</span>
-                </div>
-                <div class="cert-item">
-                  <span class="material-symbols-outlined cert-icon">verified</span>
-                  <span>Fundamentals of Python — Infosys Springboard</span>
-                </div>
-                <div class="cert-item">
-                  <span class="material-symbols-outlined cert-icon">verified</span>
-                  <span>PowerBI For Beginners — Simplilearn</span>
-                </div>
-              </div>
+            <h3 class="cell-title">Artificial Intelligence</h3>
+            <div class="tag-list">
+              <span class="tag">Autonomous AI Agents</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Deep Learning (CNNs)</span>
+              <span class="tag">Prompt Engineering</span>
+              <span class="tag">Large Language Models</span>
+              <span class="tag">AI Workflows</span>
             </div>
-          </div>
-        </div>
+          </article>
 
+          <!-- Pillar 2: Hardware & IoT -->
+          <article class="bento-cell pillar-cell reveal-item">
+            <div class="cell-head">
+              <span class="cell-code">03.2 // IoT</span>
+              <svg class="cell-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="6" y="6" width="8" height="8" rx="1"/>
+                <path d="M8 2v4M12 2v4M8 14v4M12 14v4M2 8h4M2 12h4M14 8h4M14 12h4"/>
+              </svg>
+            </div>
+            <h3 class="cell-title">Hardware &amp; IoT</h3>
+            <div class="tag-list">
+              <span class="tag">Embedded Systems</span>
+              <span class="tag">Arduino Architecture</span>
+              <span class="tag">PCB Design</span>
+              <span class="tag">Robotics</span>
+              <span class="tag">Sensor Fusion (MPU6050)</span>
+              <span class="tag">PID Tuning</span>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Web Development -->
+          <article class="bento-cell pillar-cell reveal-item">
+            <div class="cell-head">
+              <span class="cell-code">03.3 // WEB</span>
+              <svg class="cell-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M7 6L3 10l4 4M13 6l4 4-4 4M11 4l-2 12"/>
+              </svg>
+            </div>
+            <h3 class="cell-title">Web Development</h3>
+            <div class="tag-list">
+              <span class="tag">Node.js</span>
+              <span class="tag">React</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">UI/UX Design</span>
+              <span class="tag">Glassmorphism</span>
+              <span class="tag">Responsive Architecture</span>
+              <span class="tag">Git / GitHub</span>
+            </div>
+          </article>
+
+          <!-- Education Card (5 cols) -->
+          <article class="bento-cell edu-cell reveal-item">
+            <div class="cell-head">
+              <span class="cell-code">03.4 // EDUCATION</span>
+              <span class="cgpa-badge">CGPA: 8.68 / 10</span>
+            </div>
+            <h3 class="edu-degree">B.Tech in Artificial Intelligence &amp; Data Science</h3>
+            <p class="edu-school">Jeppiaar Institute Of Technology</p>
+            <p class="edu-years">2024 — 2028</p>
+          </article>
+
+          <!-- Verified Certifications Card (7 cols) -->
+          <article class="bento-cell certs-cell reveal-item">
+            <div class="cell-head">
+              <span class="cell-code">03.5 // VERIFIED CERTIFICATIONS</span>
+              <span class="cell-code">04 CREDENTIALS</span>
+            </div>
+            <ul class="cert-list">
+              <li>
+                <span class="cert-check" aria-hidden="true">✓</span>
+                <span>Database Management System — NPTEL Swayam</span>
+              </li>
+              <li>
+                <span class="cert-check" aria-hidden="true">✓</span>
+                <span>Python for Data Science — NPTEL Swayam</span>
+              </li>
+              <li>
+                <span class="cert-check" aria-hidden="true">✓</span>
+                <span>Fundamentals of Python — Infosys Springboard</span>
+              </li>
+              <li>
+                <span class="cert-check" aria-hidden="true">✓</span>
+                <span>PowerBI For Beginners — Simplilearn</span>
+              </li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ====== CONTACT SECTION ====== -->
-    <section class="section contact-section" id="contact">
-      <div class="contact-bg-glow" aria-hidden="true"></div>
-      <div class="contact-grid-bg" aria-hidden="true"></div>
-      <div class="section-container">
-
-        <div class="section-header">
-          <span class="section-label reveal-clip">Get In Touch</span>
-          <h2 class="section-title reveal-clip">Let's build something<br /><span class="accent-electric">autonomous.</span></h2>
-          <p class="section-subtitle reveal-blur">Open for freelance collaborations, research opportunities, and engineering partnerships.</p>
+    <!-- ====== SECTION 04 — CONTACT & DUEALIGN AGENCY UTILITY FOOTER ====== -->
+    <footer class="section contact-footer" id="contact">
+      <div class="container">
+        <div class="section-header-grid">
+          <div class="section-index-col">
+            <span class="section-num">04</span>
+          </div>
+          <div class="section-title-col">
+            <p class="section-eyebrow">CONTACT &amp; DUEALIGN AGENCY</p>
+            <h2 class="contact-headline">Let's build something autonomous.</h2>
+            <p class="contact-subtext">
+              Open for freelance collaborations, research opportunities, and engineering partnerships.
+            </p>
+          </div>
         </div>
 
+        <!-- Utility Contact Bento Grid -->
         <div class="contact-grid">
-          <div class="contact-card glass-card">
-            <div class="contact-icon-wrap">
-              <span class="material-symbols-outlined">mail</span>
-            </div>
-            <p class="contact-label">Email</p>
+          <!-- Direct Email -->
+          <div class="contact-cell reveal-item">
+            <span class="cell-code">DIRECT EMAIL</span>
             <a href="mailto:akashk200716@gmail.com" class="contact-value">akashk200716@gmail.com</a>
+            <div class="contact-actions">
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="akashk200716@gmail.com"
+                aria-label="Copy direct email akashk200716@gmail.com"
+              >
+                <span class="copy-label">Copy</span>
+              </button>
+              <a href="mailto:akashk200716@gmail.com" class="inline-link">Compose ↗</a>
+            </div>
           </div>
 
-          <div class="contact-card glass-card">
-            <div class="contact-icon-wrap">
-              <span class="material-symbols-outlined">phone</span>
+          <!-- Agency (DueAlign) -->
+          <div class="contact-cell contact-cell-agency reveal-item" id="agency-contact">
+            <div class="agency-cell-head">
+              <span class="cell-code">AGENCY (DUEALIGN)</span>
+              <span class="status-dot" aria-hidden="true"></span>
             </div>
-            <p class="contact-label">Phone</p>
+            <a href="mailto:duealigntechsolution@gmail.com" class="contact-value">duealigntechsolution@gmail.com</a>
+            <p class="agency-note">
+              Typically responds within 24 hours — Available for freelance web development, AI integrations, and IoT projects.
+            </p>
+            <div class="contact-actions">
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="duealigntechsolution@gmail.com"
+                aria-label="Copy DueAlign agency email duealigntechsolution@gmail.com"
+              >
+                <span class="copy-label">Copy</span>
+              </button>
+              <a href="mailto:duealigntechsolution@gmail.com" class="inline-link">Engage Agency ↗</a>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="contact-cell reveal-item">
+            <span class="cell-code">PHONE</span>
             <a href="tel:+918531909492" class="contact-value">+91 8531909492</a>
+            <div class="contact-actions">
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="+91 8531909492"
+                aria-label="Copy phone number +91 8531909492"
+              >
+                <span class="copy-label">Copy</span>
+              </button>
+              <a href="tel:+918531909492" class="inline-link">Call ↗</a>
+            </div>
           </div>
 
-          <div class="contact-card glass-card">
-            <div class="contact-icon-wrap">
-              <span class="material-symbols-outlined">location_on</span>
-            </div>
-            <p class="contact-label">Location</p>
+          <!-- Location & Live IST Clock -->
+          <div class="contact-cell reveal-item">
+            <span class="cell-code">LOCATION</span>
             <p class="contact-value">Chennai, India</p>
-          </div>
-        </div>
-
-        <!-- Freelance CTA -->
-        <div class="freelance-cta glass-card reveal-blur">
-          <div class="cta-left">
-            <div class="cta-brand-row">
-              <img src="duealign-logo.jpeg" alt="DueAlign Logo" class="duealign-logo-cta" />
-              <div class="cta-badge">
-                <span class="pulse-dot"></span>
-                Open For Freelancing
-              </div>
+            <div class="ist-clock-row">
+              <span class="clock-label">LOCAL TIME</span>
+              <time class="clock-value" id="istClock" datetime="">--:--:-- IST</time>
             </div>
-            <h3 class="cta-title">Have a project in mind?</h3>
-            <p class="cta-desc">I'm available for freelance web development, AI integrations, and IoT projects. Let's turn your idea into a production-grade reality.</p>
-          </div>
-          <div class="cta-right">
-            <a href="mailto:duealigntechsolution@gmail.com" class="btn-primary-cta">
-              <span>duealigntechsolution@gmail.com</span>
-              <span class="material-symbols-outlined">arrow_forward</span>
-            </a>
-            <span class="cta-sub">Typically responds within 24 hours</span>
           </div>
         </div>
 
-        <!-- Socials -->
-        <div class="contact-socials">
-          <a href="https://www.linkedin.com/in/akash-k-74ba7b326" target="_blank" rel="noopener noreferrer" class="social-link">
-            <i data-lucide="linkedin"></i>
-            LinkedIn
-          </a>
-          <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="social-link">
-            <i data-lucide="github"></i>
-            GitHub
-          </a>
+        <!-- Footer Interactive Orbital Impulse Callback -->
+        <div class="impulse-bar">
+          <button type="button" class="impulse-trigger" id="footerImpulseBtn">
+            <span class="impulse-dot" aria-hidden="true"></span>
+            <span class="impulse-prompt">One more PID impulse before you go?</span>
+            <span class="impulse-badge" id="footerImpulseStatus">TRIGGER BURST</span>
+          </button>
         </div>
 
-        <!-- Footer -->
+        <!-- Bottom Bar -->
         <div class="footer-bottom">
-          <p class="footer-copy">© 2026 Akash K. All rights reserved.</p>
+          <div class="footer-links">
+            <a href="https://www.linkedin.com/in/akash-k-74ba7b326" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="#top" id="backToTopLink">Back to top ↑</a>
+          </div>
+          <p class="footer-copy">© 2026 Akash K.</p>
         </div>
-
       </div>
-    </section>
-
+    </footer>
   </main>
 
-  <!-- Back to Top -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <span class="material-symbols-outlined">arrow_upward</span>
-    <svg class="btt-ring" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="20" />
-    </svg>
-  </button>
-
-  <!-- Scripts -->
-  <script src="script.js"></script>
-  <script>
-    lucide.createIcons();
-  </script>
-
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
